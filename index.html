@@ -1,0 +1,2655 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Cpath d='M19 47V17h15a11 11 0 0 1 0 22h-8' fill='none' stroke='white' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M32 37l14 10' stroke='%23f97316' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='17' r='10' fill='%23f97316'/%3E%3Cpath d='M44 12.5v9l7-4.5z' fill='white'/%3E%3C/svg%3E">
+<title>Ray Affiliate — Generate Video Affiliate Sendiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef1f7; --surface:#ffffff; --surface-alt:#f4f6fa; --text:#14213d;
+  --dim:#5b6b85; --border:#d9e0ee; --accent:#f97316; --accent-strong:#ea580c;
+  --on-accent:#ffffff; --navy:#14213d; --on-navy:#f4f6fa;
+  --ok:#15803d; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7;
+  --info:#1d4ed8; --info-bg:#dbeafe; --danger:#b91c1c; --danger-bg:#fee2e2; --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220; --surface:#141f36; --surface-alt:#1a2745; --text:#eef2fa;
+    --dim:#9fb0cc; --border:#2a3a5f; --accent:#fb923c; --accent-strong:#f97316;
+    --on-accent:#1c1005; --navy:#0e1830; --on-navy:#eef2fa;
+    --ok:#4ade80; --ok-bg:#14301f; --warn:#fbbf24; --warn-bg:#3a2c10;
+    --info:#93c5fd; --info-bg:#172c52; --danger:#f87171; --danger-bg:#3b161b;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:768px;margin:0 auto;padding:0 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 48px)}
+
+/* ---------- login gate ---------- */
+.login-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:color-mix(in srgb,var(--bg) 94%,var(--navy));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow-y:auto}
+.login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(11,18,32,.28)}
+.login-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.login-head svg{width:48px;height:48px;flex:none}
+.login-head h2{margin:0;font-size:22px;font-weight:800;line-height:1.15}
+.login-head h2 .ray{color:var(--accent)}
+.login-head p{margin:3px 0 0;font-size:12.5px;color:var(--dim)}
+.login-pass-wrap{position:relative}
+.login-pass-wrap input{padding-right:74px}
+.pass-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  border:1px solid var(--border);background:var(--surface);color:var(--dim);
+  border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;min-height:30px}
+.login-msg{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;font-weight:600}
+.login-msg.err{background:var(--danger-bg);color:var(--danger)}
+.login-msg.ok{background:var(--ok-bg);color:var(--ok)}
+.login-msg.info{background:var(--info-bg);color:var(--info)}
+.login-divider{text-align:center;font-size:12px;color:var(--dim);margin:14px 0 10px;font-weight:600}
+
+/* ---------- IP & akun melayang paling atas ---------- */
+.ip-bar{position:sticky;top:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:6px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ip-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);border-radius:999px;padding:5px 13px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;
+  box-shadow:0 4px 14px rgba(20,33,61,.14);min-height:30px;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;text-align:center}
+.ip-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+.ip-chip.ok .dot{background:var(--ok)}
+.ip-chip .flag{font-size:14px;line-height:1}
+.ip-chip small{font-family:"Plus Jakarta Sans",sans-serif;color:var(--dim);font-weight:700}
+.auth-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);border-radius:999px;padding:4px 10px 4px 12px;
+  font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(20,33,61,.12);min-height:30px}
+.auth-chip .logout-btn{border:none;background:var(--surface-alt);color:var(--danger);
+  border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700}
+
+/* ---------- header brand ---------- */
+.hero{margin-top:8px;background:var(--navy);color:var(--on-navy);
+  border-radius:var(--radius);padding:20px}
+.hero .brand{display:flex;align-items:center;gap:12px}
+.hero .logo-svg{flex:none;width:58px;height:58px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.hero .brand-text{min-width:0}
+.hero .tagline{margin:3px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fdba74}
+.hero h1{margin:0;font-size:clamp(26px,6vw,32px);line-height:1.1;font-weight:800}
+.hero h1 .ray{color:var(--accent)}
+.hero p.lead{margin:12px 0 0;font-size:14px;line-height:1.6;opacity:.9}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-stats span{background:rgba(255,255,255,.10);border-radius:999px;
+  padding:6px 12px;font-size:13px;font-weight:600}
+
+/* ---------- tab ---------- */
+.tabs{position:sticky;top:42px;z-index:20;margin:12px -16px 0;padding:8px 16px;background:var(--bg)}
+.tabs-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
+.tabs button{border:none;background:transparent;color:var(--dim);border-radius:999px;
+  padding:10px 4px;min-height:44px;font-size:13.5px;font-weight:700;line-height:1.25}
+.tabs button[aria-selected="true"]{background:var(--navy);color:var(--on-navy)}
+.tabs .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;margin-left:4px;vertical-align:1px}
+@media(max-width:520px){.tabs button{font-size:11.5px;padding:9px 2px}}
+
+/* ---------- kartu ---------- */
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.card{background:var(--surface);border-radius:var(--radius);padding:16px;
+  box-shadow:0 1px 3px rgba(20,33,61,.08);scroll-margin-top:110px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-no{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--navy);
+  color:var(--on-navy);display:grid;place-items:center;font-size:14px;font-weight:700}
+.card-head h2{margin:0;font-size:16px;font-weight:700}
+.card-head h2 .wajib{margin-left:6px;font-size:14px;font-weight:600;color:var(--accent-strong)}
+.card h2.plain{margin:0 0 4px;font-size:16px;font-weight:700}
+.card p.sub{margin:0;font-size:14px;line-height:1.55;color:var(--dim)}
+.hint{color:var(--dim);font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.flabel{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.flabel:first-child{margin-top:0}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px}
+textarea{resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.contoh-card{border:1px dashed var(--accent);box-shadow:none}
+.generate-card{border:2px solid var(--accent)}
+.hasil-card{border:2px solid var(--ok)}
+
+/* ---------- upload ---------- */
+.upload input[type=file]{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.up-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:2px dashed var(--border);border-radius:12px;background:var(--surface-alt);
+  padding:20px 16px;text-align:center;cursor:pointer;min-height:44px}
+.up-box .arrow{font-size:24px;line-height:1;color:var(--accent-strong)}
+.up-box b{font-size:14px;font-weight:600}
+.up-box span.note{font-size:12px;color:var(--dim)}
+.preview{display:none}
+.preview.show{display:flex;align-items:center;gap:12px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface-alt);padding:12px}
+.preview img{width:64px;height:64px;flex:none;border-radius:8px;object-fit:cover}
+.preview .meta{min-width:0;flex:1}
+.preview .fname{font-size:14px;font-weight:600;word-break:break-all}
+.preview .fsize{font-size:12px;color:var(--dim);margin-top:2px}
+.remove{margin-top:6px;background:var(--surface);border:1px solid var(--border);
+  color:var(--danger);font-weight:600;font-size:12px;padding:5px 12px;border-radius:999px;min-height:32px}
+.vid-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vid-list li{display:flex;align-items:center;gap:8px;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:14px}
+.vid-list .fname{font-weight:600;word-break:break-all;flex:1;min-width:0}
+.vid-list .fsize{color:var(--dim);font-size:12px;flex:none}
+.vid-list .remove{margin-top:0;flex:none}
+
+/* ---------- pills ---------- */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.pill span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:40px;
+  border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);
+  font-weight:600;font-size:14px;transition:background .12s,color .12s}
+.pill input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pill input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.pill span .star{color:var(--dim);padding:0;border:none;background:none;min-height:0;display:inline}
+.pill input:checked+span .star{color:inherit;opacity:.8}
+.pill span .swatch-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.22);display:inline-block;flex:none}
+.sub{margin-top:12px;display:none}
+.sub.show{display:block}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type=range]{flex:1;accent-color:var(--accent);min-height:36px}
+.range-row output{font-weight:800;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- warna custom label ---------- */
+.color-box{margin-top:12px;background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:12px;padding:12px}
+.color-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.color-grid{grid-template-columns:1fr}}
+.color-field label{display:block;font-size:12.5px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.color-input-row{display:flex;align-items:center;gap:8px}
+.color-input-row input[type=color]{width:46px;height:44px;flex:none;border:1px solid var(--border);
+  border-radius:10px;padding:2px;background:var(--surface);cursor:pointer}
+.color-input-row input[type=text]{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.color-swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.color-swatches small{font-size:12px;color:var(--dim);font-weight:600;margin-right:2px}
+.swatch-btn{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);padding:0;
+  box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.swatch-btn:active{transform:scale(.92)}
+
+/* ---------- tombol ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;
+  border-radius:999px;font-weight:700;padding:11px 18px;min-height:44px;font-size:14px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-navy{background:var(--navy);color:var(--on-navy)}
+.btn-ghost{background:var(--surface-alt);border:1px solid var(--border);color:var(--text)}
+.btn-ok{background:var(--ok);color:#fff}
+@media (prefers-color-scheme:dark){.btn-ok{color:#0b2013}}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-block{width:100%;padding:13px 18px;font-size:15px;font-weight:800}
+.btn-generate{width:100%;padding:18px;font-size:18px;font-weight:800;border-radius:16px;
+  box-shadow:0 10px 26px rgba(249,115,22,.35)}
+.btn-download{width:100%;padding:16px;font-size:17px;font-weight:800;border-radius:16px}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px}
+.check li{display:flex;gap:9px;padding:5px 0;line-height:1.45;color:var(--dim)}
+.check .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:var(--surface-alt);border:1.5px solid var(--border);color:var(--dim)}
+.check li.ok{color:var(--text)}
+.check li.ok .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.check li.warn{color:var(--text)}
+.check li.warn .ic{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+
+/* ---------- proses generate ---------- */
+.proses-box{background:var(--surface-alt);border-radius:12px;padding:16px;margin-top:14px}
+.proses-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.proses-pct{font-size:36px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums}
+.proses-pct.done{color:var(--ok)}
+.proses-label{text-align:right;font-size:14px;font-weight:600;color:var(--dim);line-height:1.4}
+.proses-bar{margin-top:6px;height:16px;border-radius:99px;background:var(--surface);
+  border:1px solid var(--border);overflow:hidden}
+.proses-bar i{display:block;height:100%;width:0;background:var(--accent);
+  border-radius:99px;transition:width .25s linear}
+.proses-bar i.done{background:var(--ok)}
+.proses-scale{margin-top:6px;display:flex;justify-content:space-between;
+  font-size:10.5px;font-weight:600;color:var(--dim)}
+
+/* ---------- frame hasil 9:16 ---------- */
+.frame{margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;background:#0b1220;
+  border-radius:18px;overflow:hidden;position:relative;
+  box-shadow:0 14px 36px rgba(11,18,32,.35);border:1px solid var(--border)}
+.frame canvas,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame .kosong{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;
+  align-items:center;justify-content:center;text-align:center;padding:24px;color:#c7d2e8}
+.frame .kosong .play{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;font-size:26px;color:#fff}
+.frame .kosong p{margin:0;font-size:13.5px;line-height:1.6}
+.hasil-meta{text-align:center;margin-top:12px;font-size:13px;color:var(--dim);line-height:1.6}
+.hasil-meta b{color:var(--text)}
+#narasiHasil,#atmNarasiHasil{width:100%;min-height:84px;font-size:14px;line-height:1.6}
+
+/* ---------- riwayat terdownload ---------- */
+.riwayat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.riwayat li{display:flex;align-items:center;gap:12px;background:var(--surface-alt);
+  border:1px solid var(--border);border-radius:12px;padding:12px}
+.riwayat .no{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);
+  color:var(--on-navy);display:grid;place-items:center;font-weight:800;font-size:14px}
+.riwayat .grow{flex:1;min-width:0}
+.riwayat .fname{font-weight:700;font-size:14px;word-break:break-all}
+.riwayat .fmeta{font-size:12px;color:var(--dim);line-height:1.55;margin-top:2px}
+.riwayat .btn{flex:none;padding:9px 14px;min-height:40px;font-size:13px}
+@media(max-width:480px){.riwayat li{flex-wrap:wrap}.riwayat .btn{width:100%}}
+.empty{text-align:center;color:var(--dim);font-size:14px;line-height:1.65;padding:22px 12px}
+
+/* ---------- download contoh ---------- */
+.dl-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--border)}
+.dl-row:first-of-type{border-top:none;padding-top:6px}
+.dl-row .grow{flex:1;min-width:0}
+.dl-row b{font-size:14.5px;display:block}
+.dl-row span{font-size:12.5px;color:var(--dim);line-height:1.5;display:block;margin-top:2px}
+.dl-row .btn{flex:none}
+@media(max-width:480px){.dl-row{flex-direction:column;align-items:stretch}.dl-row .btn{width:100%}}
+#orderText{width:100%;min-height:220px;font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:13px;line-height:1.65}
+
+/* ---------- ATM Motion Control + label pill ---------- */
+.atm-intro{border:2px solid var(--accent)}
+.atm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.atm-steps div{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:10px}
+.atm-steps b{display:block;font-size:13.5px}
+.atm-steps span{display:block;font-size:12px;color:var(--dim);line-height:1.5;margin-top:2px}
+@media(max-width:520px){.atm-steps{grid-template-columns:1fr}}
+.label-preview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pill-demo{display:inline-flex;align-items:center;gap:6px;background:#FFF8E7;color:#4a2a12;
+  border:2.5px solid #5b3418;border-radius:999px;padding:6px 14px;font-weight:800;
+  font-size:12.5px;letter-spacing:.02em;box-shadow:0 4px 0 rgba(91,52,24,.25);transition:all .15s}
+.pill-demo .spark{color:#f59e0b}
+.atm-aesthetic{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;
+  background:linear-gradient(135deg,#fdf8ef,#f3e7d3);border:1px solid #e4d3b8;
+  border-radius:12px;padding:14px 16px;color:#6b4a2f}
+.atm-aesthetic .pretty{font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:lowercase}
+.atm-aesthetic .spec{margin-left:auto;text-align:right;line-height:1.15}
+.atm-aesthetic .spec b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;text-transform:lowercase}
+.atm-aesthetic .spec span{font-size:9.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
+.atm-aesthetic .no-narasi{flex-basis:100%;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.ip-chip .refresh{font-size:13px;color:var(--dim)}
+.ip-chip:active{transform:scale(.98)}
+
+/* ---------- tombol melayang atas/bawah ---------- */
+.float-nav{position:fixed;right:14px;z-index:40;display:flex;flex-direction:column;gap:10px;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+.float-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--border);
+  background:var(--navy);color:var(--on-navy);font-size:21px;font-weight:800;
+  box-shadow:0 10px 24px rgba(11,18,32,.35);display:grid;place-items:center}
+.float-nav button:active{transform:scale(.94)}
+
+/* ---------- toast + footer ---------- */
+.toast{position:fixed;left:50%;z-index:70;max-width:calc(100vw - 32px);text-align:center;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 88px);
+  transform:translate(-50%,16px);background:var(--navy);color:var(--on-navy);
+  padding:13px 20px;border-radius:13px;font-weight:700;font-size:14px;line-height:1.5;
+  opacity:0;pointer-events:none;transition:all .22s;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:26px 8px 10px;color:var(--dim);font-size:14px;line-height:1.7}
+footer .credit{font-size:17px;font-weight:700}
+footer a.aldiandre{text-decoration:none;font-weight:800;font-size:19px;display:inline-block}
+footer a.aldiandre span{display:inline-block;animation:aldiBounce 1s ease-in-out infinite}
+@keyframes aldiBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+footer .yt{display:block;font-size:12.5px;margin-top:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  footer a.aldiandre span{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN OVERLAY (BACKEND APPS SCRIPT) ================= -->
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="login-head">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="#14213d" stroke="#f97316" stroke-width="2.5"/>
+        <path d="M19 47V17h15a11 11 0 0 1 0 22h-8" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M32 37l14 10" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="10" fill="#f97316"/>
+        <path d="M44 12.5v9l7-4.5z" fill="#ffffff"/>
+      </svg>
+      <div>
+        <h2 id="loginTitle"><span class="ray">Ray</span> Affiliate Login</h2>
+        <p>Masuk dengan akun terdaftar (terhubung ke backend Apps Script)</p>
+      </div>
+    </div>
+    <form id="loginForm" novalidate>
+      <label class="flabel" for="loginUser" style="margin-top:0">Username atau Email</label>
+      <input type="text" id="loginUser" autocomplete="username" placeholder="Contoh: user@email.com" required>
+      <label class="flabel" for="loginPass">Password</label>
+      <div class="login-pass-wrap">
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="Masukkan password" required>
+        <button type="button" class="pass-toggle" id="btnTogglePass" aria-label="Tampilkan atau sembunyikan password">Lihat</button>
+      </div>
+      <div class="login-msg" id="loginMsg" hidden></div>
+      <div class="btn-row" style="margin-top:16px">
+        <button type="submit" class="btn btn-accent btn-block" id="btnLoginSubmit">Masuk ke Ray Affiliate</button>
+      </div>
+    </form>
+    <div class="login-divider">atau uji tampilan dulu</div>
+    <button type="button" class="btn btn-ghost btn-block" id="btnLoginGuest">Masuk Mode Preview (Tanpa Login)</button>
+  </div>
+</div>
+
+<div class="ip-bar">
+  <button type="button" class="ip-chip" id="ipChip" title="Alamat IP publik kamu — klik untuk cek ulang" aria-label="Alamat IP publik kamu, klik untuk cek ulang">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="flag" id="ipFlag" aria-hidden="true">🌐</span>
+    <span id="ipText">IP: mengecek…</span>
+    <small id="ipCountry"></small>
+    <span class="refresh" aria-hidden="true" title="Cek ulang">↻</span>
+  </button>
+  <div class="auth-chip" id="authChip" hidden>
+    <span id="authUserLabel">User</span>
+    <button type="button" class="logout-btn" id="btnLogout">Keluar</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="Logo Ray Affiliate — monogram R dengan tombol play">
+        <defs>
+          <linearGradient id="rayLogoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#24457c"/><stop offset="1" stop-color="#0e1830"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#rayLogoGrad)" stroke="#f97316" stroke-width="2.5"/>
+        <path d="M19 47V17h15a11 11 0 0 1 0 22h-8" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M32 37l14 10" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="10" fill="#f97316"/>
+        <path d="M44 12.5v9l7-4.5z" fill="#ffffff"/>
+        <circle cx="20" cy="53" r="2.4" fill="#fdba74"/>
+        <circle cx="30" cy="53" r="2.4" fill="#fdba74"/>
+      </svg>
+      <div class="brand-text">
+        <h1><span class="ray">Ray</span> Affiliate</h1>
+        <p class="tagline">Video Affiliate · Motion Control · 9:16</p>
+      </div>
+    </div>
+    <p class="lead">Upload gambar produk, tokoh, background, dan rincian — atur warna label motion graphic sesuai produk atau kode warna hex, lalu tekan <b>poin 15: Generate Video</b>. Hasil final 9:16 langsung tampil di <b>poin 16: Hasil Final</b> dan siap download lengkap dengan narasi, subtitle, serta caption SEO.</p>
+    <div class="hero-stats">
+      <span>Generate langsung 0–100%</span>
+      <span>Warna label ikut produk / #hex</span>
+      <span>ATM Motion Control tanpa narasi</span>
+      <span>Format 9:16 siap download</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Menu Ray Affiliate">
+    <div class="tabs-inner" role="tablist" aria-label="Menu Ray Affiliate">
+      <button type="button" role="tab" id="tabBtnForm" aria-selected="true" aria-controls="tabForm">Form &amp; Generate</button>
+      <button type="button" role="tab" id="tabBtnAtm" aria-selected="false" aria-controls="tabAtm">ATM Motion Control</button>
+      <button type="button" role="tab" id="tabBtnRiwayat" aria-selected="false" aria-controls="tabRiwayat">Terdownload<span class="badge" id="riwayatBadge" hidden>0</span></button>
+      <button type="button" role="tab" id="tabBtnDownload" aria-selected="false" aria-controls="tabDownload">Download Contoh</button>
+    </div>
+  </nav>
+
+  <!-- ================= TAB FORM & GENERATE ================= -->
+  <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm">
+    <form id="orderForm" novalidate>
+      <div class="stack">
+
+        <section class="card contoh-card">
+          <h2 class="plain">Contoh siap pakai</h2>
+          <p class="sub">Contoh Miniatur Bus Morphin JB5 — sekali klik form terisi lengkap dengan gambar contoh bawaan, tinggal tekan poin 15 Generate Video untuk tes. Tanda ★ = pilihan default.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btnContoh">Muat Contoh Miniatur Bus</button>
+            <button type="button" class="btn btn-ghost" id="btnReset">Kosongkan Form</button>
+          </div>
+        </section>
+
+        <section class="card" id="cardProduk">
+          <div class="card-head"><span class="card-no">1</span><h2>Produk<span class="wajib">wajib</span></h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileProduk" id="upProduk">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload gambar produk</b>
+              <span class="note">Foto produk yang mau dijual, latar polos lebih bagus</span>
+            </label>
+            <input type="file" id="fileProduk" accept="image/*" aria-label="Upload gambar produk">
+            <div class="preview" id="prevProduk"></div>
+          </div>
+          <label class="flabel" for="namaProduk">Nama produk (opsional)</label>
+          <input type="text" id="namaProduk" placeholder="Contoh: Miniatur Bus Morphin JB5 QQ Trans">
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">2</span><h2>Tokoh</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileTokoh" id="upTokoh">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload gambar tokoh</b>
+              <span class="note">Tokoh tampil di samping produk</span>
+            </label>
+            <input type="file" id="fileTokoh" accept="image/*" aria-label="Upload gambar tokoh">
+            <div class="preview" id="prevTokoh"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">3</span><h2>Background</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileBg" id="upBg">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload gambar background</b>
+              <span class="note">Latar tempat tokoh &amp; produk tampil</span>
+            </label>
+            <input type="file" id="fileBg" accept="image/*" aria-label="Upload gambar background">
+            <div class="preview" id="prevBg"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">4</span><h2>Rincian produk</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileRincian" id="upRincian">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload screenshot rincian</b>
+              <span class="note">Screenshot halaman produk / rincian</span>
+            </label>
+            <input type="file" id="fileRincian" accept="image/*" aria-label="Upload screenshot rincian">
+            <div class="preview" id="prevRincian"></div>
+          </div>
+          <p class="hint" style="text-align:center;font-weight:700">DAN / ATAU KETIK TEKSNYA</p>
+          <label class="flabel" for="teksRincian" style="margin-top:8px">Teks rincian produk</label>
+          <textarea id="teksRincian" rows="3" placeholder="Contoh: Miniatur Bus JB5, lampu bisa nyala, mulai Rp85.000, ukuran 28×6×10 cm, pre-order maks. 3 hari"></textarea>
+          <p class="hint">Teks ini jadi bahan narasi dan pop-up rincian di 2 detik terakhir video. Tulis apa adanya — harga dan klaim tidak dikarang.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">5</span><h2>Video referensi</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Video referensi">
+            <label class="pill"><input type="radio" name="ref" value="tidak" checked><span>Tidak ada <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="ref" value="ada"><span>Upload 1–5 video</span></label>
+          </div>
+          <div class="sub" id="subRef">
+            <div class="upload">
+              <label class="up-box" for="fileRef">
+                <span class="arrow" aria-hidden="true">⬆</span>
+                <b>Upload video referensi</b>
+                <span class="note">Maksimal 5 video, sebagai acuan gaya</span>
+              </label>
+              <input type="file" id="fileRef" accept="video/*" multiple aria-label="Upload video referensi">
+              <ul class="vid-list" id="vidList"></ul>
+            </div>
+          </div>
+          <p class="hint">Referensi hanya acuan gaya gerak/narasi. Tanpa referensi pun generate tetap jalan.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">6</span><h2>Narasi vs referensi</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Narasi vs referensi">
+            <label class="pill"><input type="radio" name="narasiRef" value="variasikan" checked><span>Variasikan <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="narasiRef" value="persis"><span>Samakan persis referensi</span></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">7</span><h2>Visual vs referensi</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Visual vs referensi">
+            <label class="pill"><input type="radio" name="visualRef" value="persis" checked><span>Samakan persis referensi <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="visualRef" value="variasikan"><span>Variasikan</span></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">8</span><h2>Suara</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Suara">
+            <label class="pill"><input type="radio" name="suara" value="narator" checked><span>Narator <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="suara" value="tokoh"><span>Tokoh bicara</span></label>
+          </div>
+          <p class="hint">Narasi tampil sebagai subtitle animasi dan file video final berisi efek suara (SFX) sesuai ritme kemunculan label.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">9</span><h2>Watermark (WM)</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Watermark">
+            <label class="pill"><input type="radio" name="wm" value="tidak" checked><span>Tidak ada <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="wm" value="teks"><span>Teks, mis. @tokoku</span></label>
+            <label class="pill"><input type="radio" name="wm" value="logo"><span>Upload logo</span></label>
+          </div>
+          <div class="sub" id="subWm">
+            <div id="wmTeksWrap">
+              <label class="flabel" for="wmTeks" style="margin-top:0">Teks watermark</label>
+              <input type="text" id="wmTeks" placeholder="@tokoku" value="@tokoku">
+            </div>
+            <div id="wmLogoWrap" style="display:none">
+              <div class="upload">
+                <label class="up-box" for="fileWm" id="upWm">
+                  <span class="arrow" aria-hidden="true">⬆</span>
+                  <b>Upload logo WM</b>
+                  <span class="note">Logo transparan lebih bagus</span>
+                </label>
+                <input type="file" id="fileWm" accept="image/*" aria-label="Upload logo watermark">
+                <div class="preview" id="prevWm"></div>
+              </div>
+            </div>
+            <span class="flabel">Posisi</span>
+            <div class="pills" role="radiogroup" aria-label="Posisi watermark">
+              <label class="pill"><input type="radio" name="wmPosisi" value="pojok kanan atas" checked><span>Pojok kanan atas</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="pojok kiri atas"><span>Pojok kiri atas</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="pojok kanan bawah"><span>Pojok kanan bawah</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="pojok kiri bawah"><span>Pojok kiri bawah</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="atas"><span>Atas</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="bawah"><span>Bawah</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="tengah"><span>Tengah</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="kiri"><span>Kiri</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="kanan"><span>Kanan</span></label>
+              <label class="pill"><input type="radio" name="wmPosisi" value="rekomendasi"><span>Rekomendasi</span></label>
+            </div>
+            <span class="flabel">Gerak</span>
+            <div class="pills" role="radiogroup" aria-label="Gerak watermark">
+              <label class="pill"><input type="radio" name="wmGerak" value="diam" checked><span>Diam</span></label>
+              <label class="pill"><input type="radio" name="wmGerak" value="melayang"><span>Melayang</span></label>
+              <label class="pill"><input type="radio" name="wmGerak" value="geser"><span>Geser</span></label>
+              <label class="pill"><input type="radio" name="wmGerak" value="keliling"><span>Keliling pojok</span></label>
+              <label class="pill"><input type="radio" name="wmGerak" value="fade"><span>Fade in–out</span></label>
+            </div>
+            <label class="flabel" for="wmOpacity">Opacity watermark</label>
+            <div class="range-row">
+              <input type="range" id="wmOpacity" min="10" max="100" step="5" value="50">
+              <output id="wmOpacityOut" for="wmOpacity">50%</output>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">10</span><h2>Narasi Hook → Masalah → Isi → CTA</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Sumber narasi">
+            <label class="pill"><input type="radio" name="narasi" value="buatkan" checked><span>Buatkan untuk saya <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="narasi" value="sendiri"><span>Ketik sendiri</span></label>
+          </div>
+          <div class="sub" id="subNarasi">
+            <label class="flabel" for="teksNarasi" style="margin-top:0">Narasi ketik sendiri</label>
+            <textarea id="teksNarasi" rows="3" placeholder="Tulis narasinya persis seperti yang mau dipakai…"></textarea>
+            <p class="hint">Dipakai persis sebagai subtitle, tidak diubah.</p>
+          </div>
+          <p class="hint">Narasi dibuat dari nama produk + rincian, tanpa mengarang harga/klaim.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">11</span><h2>Subtitle</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Subtitle">
+            <label class="pill"><input type="radio" name="subtitle" value="motion" checked><span>Motion graphic animasi + SFX <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="subtitle" value="referensi"><span>Seperti referensi</span></label>
+            <label class="pill"><input type="radio" name="subtitle" value="tanpa"><span>Tanpa subtitle</span></label>
+          </div>
+
+          <span class="flabel">Warna label motion graphic</span>
+          <div class="pills" role="radiogroup" aria-label="Warna label motion graphic">
+            <label class="pill"><input type="radio" name="labelWarna" value="krem" checked><span><i class="swatch-dot" style="background:#FFF8E7"></i>Krem-cokelat <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="labelWarna" value="produk"><span><i class="swatch-dot" id="produkSwatchDot" style="background:#f97316"></i>Ikuti warna produk</span></label>
+            <label class="pill"><input type="radio" name="labelWarna" value="pink"><span><i class="swatch-dot" style="background:#fff0f5"></i>Pink-krem</span></label>
+            <label class="pill"><input type="radio" name="labelWarna" value="ray"><span><i class="swatch-dot" style="background:#14213d"></i>Navy-oranye</span></label>
+            <label class="pill"><input type="radio" name="labelWarna" value="custom"><span><i class="swatch-dot" id="customSwatchDot" style="background:#ffffff"></i>Pilih / ketik warna</span></label>
+          </div>
+
+          <div class="color-box" id="customColorBox">
+            <div class="color-grid">
+              <div class="color-field">
+                <label for="labelBgHex">Warna latar label (pilih atau ketik kode, cth: #fff)</label>
+                <div class="color-input-row">
+                  <input type="color" id="labelBgPicker" value="#ffffff" aria-label="Pilih warna latar label">
+                  <input type="text" id="labelBgHex" value="#fff" placeholder="Contoh: #fff atau #f97316" maxlength="7" aria-label="Kode hex warna latar label">
+                </div>
+              </div>
+              <div class="color-field">
+                <label for="labelTextHex">Warna teks &amp; garis (cth: #14213d atau #000)</label>
+                <div class="color-input-row">
+                  <input type="color" id="labelTextPicker" value="#14213d" aria-label="Pilih warna teks label">
+                  <input type="text" id="labelTextHex" value="#14213d" placeholder="Contoh: #14213d atau #000" maxlength="7" aria-label="Kode hex warna teks label">
+                </div>
+              </div>
+            </div>
+            <div class="color-swatches">
+              <small>Cepat:</small>
+              <button type="button" class="swatch-btn" data-bg="#ffffff" data-txt="#14213d" style="background:#ffffff" title="Putih (#fff)" aria-label="Warna putih #fff"></button>
+              <button type="button" class="swatch-btn" data-bg="#111827" data-txt="#ffffff" style="background:#111827" title="Hitam (#111827)" aria-label="Warna hitam"></button>
+              <button type="button" class="swatch-btn" data-bg="#fef08a" data-txt="#713f12" style="background:#fef08a" title="Kuning cerah (#fef08a)" aria-label="Warna kuning cerah"></button>
+              <button type="button" class="swatch-btn" data-bg="#dcfce7" data-txt="#14532d" style="background:#dcfce7" title="Hijau mint (#dcfce7)" aria-label="Warna hijau mint"></button>
+              <button type="button" class="swatch-btn" data-bg="#dbeafe" data-txt="#1e3a8a" style="background:#dbeafe" title="Biru muda (#dbeafe)" aria-label="Warna biru muda"></button>
+              <button type="button" class="swatch-btn" data-bg="#ffedd5" data-txt="#9a3412" style="background:#ffedd5" title="Oranye lembut (#ffedd5)" aria-label="Warna oranye lembut"></button>
+              <button type="button" class="swatch-btn" data-bg="#f3e8ff" data-txt="#581c87" style="background:#f3e8ff" title="Ungu pastel (#f3e8ff)" aria-label="Warna ungu pastel"></button>
+              <button type="button" class="swatch-btn" data-bg="#fee2e2" data-txt="#991b1b" style="background:#fee2e2" title="Merah muda (#fee2e2)" aria-label="Warna merah muda"></button>
+            </div>
+            <p class="hint" id="produkColorHint" style="margin-top:8px">Pilih <b>Ikuti warna produk</b> agar warna label otomatis menyesuaikan warna foto produk yang diupload, atau ketik langsung kode hex seperti <code>#fff</code>, <code>#000</code>, <code>#f97316</code>.</p>
+          </div>
+
+          <div class="label-preview" aria-label="Preview warna label motion graphic">
+            <span class="pill-demo" id="pillDemoMain"><span class="spark">✦</span> KEMEJA BATIK ELEGAN <span class="spark">✦</span></span>
+            <span class="pill-demo" id="pillDemoCta">MAU SAMAAN? CEK KERANJANG!</span>
+          </div>
+          <p class="hint">Gaya motion graphic-nya menampilkan label pill dengan teks kapital bold pop masuk + sparkle, label detail miring + panah lengkung, kartu rincian, dan badge CTA pill. SFX pop/ding/swoosh/click ikut terekam otomatis.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">12</span><h2>Durasi</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Durasi">
+            <label class="pill"><input type="radio" name="durasi" value="10" checked><span>10 detik <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="durasi" value="8"><span>8 detik</span></label>
+            <label class="pill"><input type="radio" name="durasi" value="15"><span>15 detik</span></label>
+            <label class="pill"><input type="radio" name="durasi" value="30"><span>30 detik</span></label>
+            <label class="pill"><input type="radio" name="durasi" value="sendiri"><span>Ketik sendiri</span></label>
+          </div>
+          <div class="sub" id="subDurasi">
+            <label class="flabel" for="durasiSendiri" style="margin-top:0">Durasi (detik, 5–30)</label>
+            <input type="number" id="durasiSendiri" min="5" max="30" step="1" inputmode="numeric" placeholder="Contoh: 12" style="max-width:160px">
+          </div>
+          <p class="hint">Durasi video final (render berjalan real-time, persennya naik 0% sampai 100%).</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">13</span><h2>Deskripsi SEO</h2></div>
+          <div class="pills" role="radiogroup" aria-label="Deskripsi SEO">
+            <label class="pill"><input type="radio" name="seo" value="ya" checked><span>Berikan caption + tepat 5 hashtag <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="seo" value="tidak"><span>Tidak perlu</span></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">14</span><h2>Lanjut / revisi</h2></div>
+          <label class="flabel" for="teksRevisi" style="margin-top:0">Catatan lanjut atau revisi</label>
+          <textarea id="teksRevisi" rows="2" placeholder="Contoh: ganti hook-nya saja, tokoh dan background sama"></textarea>
+          <p class="hint">Untuk revisi, ubah pilihan di atas lalu generate lagi — hasilnya jadi video baru bernomor berikutnya.</p>
+        </section>
+
+        <!-- ===== 15 GENERATE VIDEO ===== -->
+        <section class="card generate-card" id="cardGenerate">
+          <div class="card-head"><span class="card-no">15</span><h2>Generate Video</h2></div>
+          <p class="sub">Cek kelengkapan bahan dari form 1–14 di bawah, lalu tekan tombol Generate. Video 9:16 dirender langsung dengan gerak gambar (zoom/pan/cut), label motion graphic sesuai warna pilihan, SFX, dan pop-up rincian 2 detik terakhir.</p>
+          <ul class="check" id="checkList"></ul>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn btn-accent btn-generate" id="btnGenerate">🚀 Generate Video Sekarang</button>
+          </div>
+          <div class="btn-row" id="cancelRow" hidden>
+            <button type="button" class="btn btn-ghost" id="btnCancel" style="flex:1">Batalkan Generate</button>
+          </div>
+          <div class="proses-box" id="prosesBox" hidden>
+            <div class="proses-top">
+              <span class="proses-pct" id="prosesPct">0%</span>
+              <span class="proses-label" id="prosesLabel">Menyiapkan bahan…</span>
+            </div>
+            <div class="proses-bar" role="progressbar" id="prosesBarWrap"
+                 aria-label="Proses generate 0 persen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="prosesBar"></i>
+            </div>
+            <div class="proses-scale" aria-hidden="true">
+              <span>0% mulai</span><span>render scene + subtitle + SFX</span><span>100% selesai</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 16 HASIL FINAL ===== -->
+        <section class="card hasil-card" id="cardHasil">
+          <div class="card-head"><span class="card-no">16</span><h2>Hasil Final — Siap Download</h2></div>
+          <p class="sub" style="margin-bottom:14px">Setelah proses poin 15 mencapai 100%, hasil video final 9:16 langsung tampil di frame bawah ini, otomatis terdownload ke perangkatmu, dan bisa diunduh ulang kapan saja bersama narasi, subtitle (.srt), dan caption SEO.</p>
+          <div class="frame" id="frame">
+            <canvas id="renderCanvas" width="720" height="1280" hidden aria-label="Preview render video"></canvas>
+            <video id="hasilVideo" controls playsinline loop hidden aria-label="Video hasil generate"></video>
+            <div class="kosong" id="frameKosong">
+              <span class="play" aria-hidden="true">▶</span>
+              <p>Hasil video final 9:16 akan muncul di sini.<br>Tekan poin 15 <b>Generate Video Sekarang</b> untuk mulai.</p>
+            </div>
+          </div>
+          <p class="hasil-meta" id="hasilMeta">Belum ada video final. Selesai generate 100%, videonya otomatis terdownload ke folder Download perangkatmu dan masuk daftar Terdownload.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ok btn-download" id="btnDownload" disabled>⬇ Download Video Final</button>
+          </div>
+          <div id="hasilExtras" hidden>
+            <label class="flabel" for="narasiHasil">Narasi yang dipakai (subtitle)</label>
+            <textarea id="narasiHasil" readonly></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="btnDlNarasi" style="flex:1">⬇ Narasi (.txt)</button>
+              <button type="button" class="btn btn-ghost" id="btnDlSrt" style="flex:1">⬇ Subtitle (.srt)</button>
+              <button type="button" class="btn btn-ghost" id="btnDlCaption" style="flex:1">⬇ Caption SEO (.txt)</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= TAB ATM MOTION CONTROL ================= -->
+  <div id="tabAtm" role="tabpanel" aria-labelledby="tabBtnAtm" hidden>
+    <form id="atmForm" novalidate>
+      <div class="stack">
+
+        <section class="card atm-intro">
+          <h2 class="plain">ATM Motion Control — Showcase Estetis Tanpa Narasi</h2>
+          <p class="sub">Mode showcase produk bersih <b>tanpa narasi, tanpa voice-over, dan tanpa subtitle kata-per-kata</b>. Produk tampil besar dengan gerak putar &amp; zoom halus, teks kecil estetis seperti <i>“pretty heels”</i>, musik lembut, lalu <b>kartu specification</b> di bagian akhir. Isi poin 1–5 lalu tekan <b>Generate Video ATM</b>.</p>
+          <div class="atm-steps">
+            <div><b>1 · Upload produk</b><span>Foto produk kamu yang tampil besar di tengah dengan gerak zoom &amp; putar halus.</span></div>
+            <div><b>2 · Tanpa narasi</b><span>Teks hanya nama produk estetis di atas dan musik latar lembut — bersih tanpa subtitle.</span></div>
+            <div><b>3 · Kartu specification</b><span>Rincian poin 4 otomatis jadi kartu specification estetis di akhir video.</span></div>
+          </div>
+          <div class="atm-aesthetic" aria-hidden="true">
+            <span class="pretty">pretty heels ♡</span>
+            <span class="spec"><b>specification</b><span>Specification</span></span>
+            <span class="no-narasi">Gaya teks ATM: kecil &amp; estetis + kartu specification di akhir — bukan label pill besar, bukan subtitle narasi.</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btnAtmContoh">Muat Contoh ATM (Miniatur Bus)</button>
+            <button type="button" class="btn btn-ghost" id="btnAtmReset">Kosongkan ATM</button>
+          </div>
+        </section>
+
+        <section class="card" id="cardAtmProduk">
+          <div class="card-head"><span class="card-no">1</span><h2>Produk<span class="wajib">wajib</span></h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileAtmProduk" id="upAtmProduk">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload gambar produk</b>
+              <span class="note">Produk kamu yang tampil besar dalam gaya showcase</span>
+            </label>
+            <input type="file" id="fileAtmProduk" accept="image/*" aria-label="ATM: upload gambar produk">
+            <div class="preview" id="prevAtmProduk"></div>
+          </div>
+          <label class="flabel" for="atmNamaProduk">Nama produk (opsional)</label>
+          <input type="text" id="atmNamaProduk" placeholder="Contoh: Sepatu Mules Heels Wanita">
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">2</span><h2>Tokoh</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileAtmTokoh" id="upAtmTokoh">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload gambar tokoh</b>
+              <span class="note">Opsional — tampil sebagai inset membulat halus di sudut bawah</span>
+            </label>
+            <input type="file" id="fileAtmTokoh" accept="image/*" aria-label="ATM: upload gambar tokoh">
+            <div class="preview" id="prevAtmTokoh"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">3</span><h2>Background</h2></div>
+          <div class="pills" role="radiogroup" aria-label="ATM background">
+            <label class="pill"><input type="radio" name="atmBgMode" value="samakan" checked><span>Latar kain krem estetis <span class="star">★</span></span></label>
+            <label class="pill"><input type="radio" name="atmBgMode" value="upload"><span>Upload background sendiri</span></label>
+          </div>
+          <div class="sub" id="subAtmBg">
+            <div class="upload">
+              <label class="up-box" for="fileAtmBg" id="upAtmBg">
+                <span class="arrow" aria-hidden="true">⬆</span>
+                <b>Upload gambar background</b>
+                <span class="note">Latar punyamu untuk menggantikan latar krem bawaan</span>
+              </label>
+              <input type="file" id="fileAtmBg" accept="image/*" aria-label="ATM: upload gambar background">
+              <div class="preview" id="prevAtmBg"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">4</span><h2>Rincian produk</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileAtmRincian" id="upAtmRincian">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload screenshot rincian</b>
+              <span class="note">Screenshot halaman produk / panduan ukuran</span>
+            </label>
+            <input type="file" id="fileAtmRincian" accept="image/*" aria-label="ATM: upload screenshot rincian">
+            <div class="preview" id="prevAtmRincian"></div>
+          </div>
+          <p class="hint" style="text-align:center;font-weight:700">DAN / ATAU KETIK TEKSNYA</p>
+          <label class="flabel" for="atmTeksRincian" style="margin-top:8px">Teks rincian produk</label>
+          <textarea id="atmTeksRincian" rows="3" placeholder="Contoh: Model: Sepatu Mules Heels Wanita, Nama produk: Erabyan Zenyta, Hak: 3 cm, Ukuran 36–41"></textarea>
+          <p class="hint">Rincian ini otomatis menjadi daftar di kartu specification pada bagian akhir video.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="card-no">5</span><h2>Video referensi (opsional)</h2></div>
+          <div class="upload">
+            <label class="up-box" for="fileAtmRef">
+              <span class="arrow" aria-hidden="true">⬆</span>
+              <b>Upload video referensi (1–5 video)</b>
+              <span class="note">Bila diupload, durasi video ATM otomatis mengikuti durasi video referensi pertama</span>
+            </label>
+            <input type="file" id="fileAtmRef" accept="video/*" multiple aria-label="ATM: upload video referensi">
+            <ul class="vid-list" id="atmVidList"></ul>
+          </div>
+          <p class="hint" id="atmRefHint">Opsional. Tanpa video referensi, durasi default 10 detik. Jika diupload, durasi menyesuaikan video referensi pertama (5–30 detik).</p>
+        </section>
+
+        <!-- ===== 6 GENERATE ATM ===== -->
+        <section class="card generate-card" id="cardAtmGenerate">
+          <div class="card-head"><span class="card-no">6</span><h2>Generate Video ATM</h2></div>
+          <p class="sub">Render langsung video showcase 9:16 tanpa narasi: produk zoom/putar halus, teks estetis kecil, kartu specification di akhir, dan musik latar lembut.</p>
+          <ul class="check" id="checkAtmList"></ul>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn btn-accent btn-generate" id="btnAtmGenerate">🎬 Generate Video ATM Sekarang</button>
+          </div>
+          <div class="btn-row" id="atmCancelRow" hidden>
+            <button type="button" class="btn btn-ghost" id="btnAtmCancel" style="flex:1">Batalkan Generate</button>
+          </div>
+          <div class="proses-box" id="atmProsesBox" hidden>
+            <div class="proses-top">
+              <span class="proses-pct" id="atmProsesPct">0%</span>
+              <span class="proses-label" id="atmProsesLabel">Menyiapkan bahan…</span>
+            </div>
+            <div class="proses-bar" role="progressbar" id="atmProsesBarWrap"
+                 aria-label="Proses generate ATM 0 persen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="atmProsesBar"></i>
+            </div>
+            <div class="proses-scale" aria-hidden="true">
+              <span>0% mulai</span><span>putar halus + teks estetis + kartu specification</span><span>100% selesai</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 7 HASIL FINAL ATM ===== -->
+        <section class="card hasil-card" id="cardAtmHasil">
+          <div class="card-head"><span class="card-no">7</span><h2>Hasil Final ATM — Siap Download</h2></div>
+          <p class="sub" style="margin-bottom:14px">Video final ATM 9:16 tampil di frame di bawah ini, otomatis terdownload ke perangkatmu, dan bisa diunduh ulang kapan saja.</p>
+          <div class="frame" id="atmFrame">
+            <canvas id="atmCanvas" width="720" height="1280" hidden aria-label="Preview render video ATM"></canvas>
+            <video id="atmHasilVideo" controls playsinline loop hidden aria-label="Video hasil generate ATM"></video>
+            <div class="kosong" id="atmFrameKosong">
+              <span class="play" aria-hidden="true">▶</span>
+              <p>Hasil video final ATM 9:16 akan muncul di sini.<br>Tekan <b>Generate Video ATM Sekarang</b> untuk mulai.</p>
+            </div>
+          </div>
+          <p class="hasil-meta" id="atmHasilMeta">Belum ada video ATM final. Selesai generate 100%, videonya otomatis terdownload dan masuk daftar Terdownload.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ok btn-download" id="btnAtmDownload" disabled>⬇ Download Video ATM Final</button>
+          </div>
+          <div id="atmHasilExtras" hidden>
+            <label class="flabel" for="atmNarasiHasil">Caption SEO (tepat 5 hashtag)</label>
+            <textarea id="atmNarasiHasil" readonly></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="btnAtmDlCaption" style="flex:1">⬇ Caption SEO (.txt)</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= TAB RIWAYAT ================= -->
+  <div id="tabRiwayat" role="tabpanel" aria-labelledby="tabBtnRiwayat" hidden>
+    <div class="stack">
+      <section class="card">
+        <h2 class="plain">Video yang sudah di-download</h2>
+        <p class="sub">Setiap video yang selesai digenerate dan terdownload masuk daftar ini dengan nomor urutnya. Daftar tersimpan di browser ini; download ulang bisa dilakukan selama sesi ini belum ditutup.</p>
+        <div style="height:14px"></div>
+        <ul class="riwayat" id="riwayatList"></ul>
+        <div class="empty" id="riwayatEmpty">Belum ada video terdownload.<br>Generate video di tab Form &amp; Generate atau ATM Motion Control, hasilnya otomatis masuk sini sebagai No. 1.</div>
+        <div class="btn-row" id="riwayatActions" hidden>
+          <button type="button" class="btn btn-ghost" id="btnClearRiwayat">Hapus Daftar Riwayat</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= TAB DOWNLOAD CONTOH ================= -->
+  <div id="tabDownload" role="tabpanel" aria-labelledby="tabBtnDownload" hidden>
+    <div class="stack">
+      <section class="card">
+        <h2 class="plain">Download contoh — boleh dipakai siapa saja</h2>
+        <p class="sub">File teks (.txt) di bawah ini langsung terunduh dari halaman ini.</p>
+
+        <div class="dl-row">
+          <div class="grow"><b>Contoh form kosong 1–16</b>
+            <span>Form siap salin dengan tanda ★ default, termasuk poin 15 generate dan 16 hasil final.</span></div>
+          <button type="button" class="btn btn-accent" data-dl="formKosong">⬇ Download (.txt)</button>
+        </div>
+        <div class="dl-row">
+          <div class="grow"><b>Contoh form terisi — Miniatur Bus JB5</b>
+            <span>Contoh isian lengkap sama seperti tombol Muat Contoh.</span></div>
+          <button type="button" class="btn btn-accent" data-dl="contohTerisi">⬇ Download (.txt)</button>
+        </div>
+        <div class="dl-row">
+          <div class="grow"><b>Contoh caption SEO — Miniatur Bus JB5</b>
+            <span>Caption siap copy-paste dengan tepat 5 hashtag.</span></div>
+          <button type="button" class="btn btn-accent" data-dl="captionSeo">⬇ Download (.txt)</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="plain">Teks ringkasan form (fitur tambahan)</h2>
+        <p class="sub">Kalau kamu mau menyimpan atau membagikan ringkasan isian form 1–16 sebagai teks.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-navy" id="btnBuatTeks" style="flex:1">Buat Ringkasan Teks dari Form</button>
+        </div>
+        <label class="flabel" for="orderText">Ringkasan form 1–16</label>
+        <textarea id="orderText" placeholder="Klik tombol di atas — teksnya muncul di sini."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btnCopyTeks" style="flex:1">Copy Teks</button>
+          <button type="button" class="btn btn-ghost" data-dl="teksOrder" style="flex:1">⬇ Download (.txt)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="credit">Dibuat oleh:
+      <a class="aldiandre" href="https://www.youtube.com/@aldiandretools" target="_blank" rel="noopener" aria-label="Aldiandre di YouTube — Aldiandre Tools"><span style="color:#16a34a;animation-delay:0s">A</span><span style="color:#f97316;animation-delay:.08s">l</span><span style="color:#2563eb;animation-delay:.16s">d</span><span style="color:#db2777;animation-delay:.24s">i</span><span style="color:#7c3aed;animation-delay:.32s">a</span><span style="color:#0891b2;animation-delay:.4s">n</span><span style="color:#dc2626;animation-delay:.48s">d</span><span style="color:#65a30d;animation-delay:.56s">r</span><span style="color:#ea580c;animation-delay:.64s">e</span></a>
+    </div>
+    <span class="yt">Ray Affiliate · klik nama Aldiandre untuk ke YouTube Aldiandre Tools</span>
+  </footer>
+</div>
+
+<div class="float-nav">
+  <button type="button" id="btnTop" aria-label="Kembali ke atas" title="Ke atas">↑</button>
+  <button type="button" id="btnDown" aria-label="Turun ke hasil video" title="Ke bawah / hasil video">↓</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* ================= KONFIGURASI LOGIN APPS SCRIPT ================= */
+var AUTH_API_URL="https://script.google.com/macros/s/AKfycbzq59knQz60A8C41fUCCWoDwj5s9F8rTw7591OOvrYQU_561A8ziCK1uFArzZZuI881xQ/exec";
+var AUTH_LS_KEY="rayAffiliateAuth.v1";
+
+function showLoginMsg(text,type){
+  var el=$("loginMsg");
+  el.textContent=text;
+  el.className="login-msg "+(type||"info");
+  el.hidden=false;
+}
+function hideLoginMsg(){
+  $("loginMsg").hidden=true;
+}
+function setLoggedIn(userObj){
+  try{localStorage.setItem(AUTH_LS_KEY,JSON.stringify(userObj))}catch(e){}
+  $("loginOverlay").hidden=true;
+  $("authUserLabel").textContent=userObj.label||userObj.username||"User";
+  $("authChip").hidden=false;
+}
+function setLoggedOut(){
+  try{localStorage.removeItem(AUTH_LS_KEY)}catch(e){}
+  $("authChip").hidden=true;
+  $("loginOverlay").hidden=false;
+  hideLoginMsg();
+}
+function initAuth(){
+  var saved=null;
+  try{
+    var raw=localStorage.getItem(AUTH_LS_KEY);
+    if(raw)saved=JSON.parse(raw);
+  }catch(e){}
+  if(saved&&(saved.username||saved.guest)){
+    setLoggedIn(saved);
+  }else{
+    $("loginOverlay").hidden=false;
+  }
+}
+$("btnTogglePass").addEventListener("click",function(){
+  var p=$("loginPass");
+  var isPass=p.type==="password";
+  p.type=isPass?"text":"password";
+  this.textContent=isPass?"Tutup":"Lihat";
+});
+$("btnLoginGuest").addEventListener("click",function(){
+  setLoggedIn({guest:true,label:"Mode Preview"});
+  toast("Masuk Mode Preview. Kamu bisa langsung mencoba semua fitur Ray Affiliate.");
+});
+$("btnLogout").addEventListener("click",function(){
+  setLoggedOut();
+  toast("Kamu sudah keluar dari sesi.");
+});
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var user=$("loginUser").value.trim();
+  var pass=$("loginPass").value;
+  if(!user||!pass){
+    showLoginMsg("Username/email dan password wajib diisi.","err");
+    return;
+  }
+  var btn=$("btnLoginSubmit");
+  btn.disabled=true;
+  btn.textContent="Memverifikasi…";
+  showLoginMsg("Menghubungkan ke server login Apps Script…","info");
+  var payload={action:"login",username:user,email:user,password:pass};
+  fetch(AUTH_API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(payload)
+  }).then(function(res){
+    return res.text().then(function(txt){return {ok:res.ok,status:res.status,text:txt}});
+  }).then(function(r){
+    var data=null;
+    try{data=JSON.parse(r.text)}catch(err){}
+    var sukses=false;
+    if(data){
+      sukses=Boolean(
+        data.success===true||data.ok===true||data.login===true||data.valid===true||
+        String(data.status||"").toLowerCase()==="success"||
+        String(data.status||"").toLowerCase()==="ok"||
+        String(data.result||"").toLowerCase()==="success"
+      );
+    }else if(r.ok&&/\b(success|berhasil|ok|valid)\b/i.test(r.text)&&!/gagal|invalid|salah|error|false/i.test(r.text)){
+      sukses=true;
+    }
+    if(sukses){
+      var displayName=(data&&(data.name||data.nama||data.username||data.email))||user;
+      showLoginMsg("Login berhasil! Membuka Ray Affiliate…","ok");
+      setTimeout(function(){
+        setLoggedIn({username:user,label:displayName,token:(data&&data.token)||""});
+        toast("Selamat datang, "+displayName+"!");
+      },450);
+    }else{
+      var errMsg=(data&&(data.message||data.error||data.pesan))||
+        "Login gagal. Cek kembali username/password atau format respons Apps Script kamu.";
+      showLoginMsg(errMsg,"err");
+    }
+  }).catch(function(){
+    showLoginMsg("Tidak dapat terhubung ke server Apps Script dari browser ini. Pastikan Web App di-deploy untuk 'Anyone' atau gunakan Mode Preview untuk tes.","err");
+  }).then(function(){
+    btn.disabled=false;
+    btn.textContent="Masuk ke Ray Affiliate";
+  });
+});
+
+/* ================= STATE UTAMA ================= */
+var imgs={produk:null,tokoh:null,background:null,rincian:null,wm:null};
+var names={produk:"",tokoh:"",background:"",rincian:"",wm:""};
+var refVideos=[];
+var atmImgs={produk:null,tokoh:null,background:null,rincian:null,wm:null};
+var atmNames={produk:"",tokoh:"",background:"",rincian:"",wm:""};
+var atmRefVideos=[];
+var atmRefDuration=0;
+var detectedProductColor={bg:"#FFF5EB",border:"#9a3412",text:"#7c2d12",accent:"#f97316",ctaBg:"#ffedd5",hex:"#f97316"};
+var customLabelColor={bg:"#ffffff",text:"#14213d"};
+var toastTimer=null;
+
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},4200);
+}
+function fmtSize(b){
+  if(b<1024)return b+" B";
+  if(b<1024*1024)return (b/1024).toFixed(0)+" KB";
+  return (b/1024/1024).toFixed(1).replace(".",",")+" MB";
+}
+function radio(name){
+  var el=document.querySelector('input[name="'+name+'"]:checked');
+  return el?el.value:"";
+}
+function setRadio(name,value){
+  var el=document.querySelector('input[name="'+name+'"][value="'+value+'"]');
+  if(el)el.checked=true;
+}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+/* ================= WARNA LABEL MOTION GRAPHIC ================= */
+function normalizeHex(str){
+  if(!str||typeof str!=="string")return null;
+  var s=str.trim().replace(/^#/,"");
+  if(/^[0-9a-fA-F]{3}$/.test(s)){
+    s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+  }
+  if(/^[0-9a-fA-F]{6}$/.test(s))return "#"+s.toLowerCase();
+  return null;
+}
+function hexToRgb(hex){
+  var n=normalizeHex(hex);
+  if(!n)return {r:255,g:255,b:255};
+  return {
+    r:parseInt(n.slice(1,3),16),
+    g:parseInt(n.slice(3,5),16),
+    b:parseInt(n.slice(5,7),16)
+  };
+}
+function rgbToHex(r,g,b){
+  function h(v){return clamp(Math.round(v),0,255).toString(16).padStart(2,"0")}
+  return "#"+h(r)+h(g)+h(b);
+}
+function luminance(hex){
+  var c=hexToRgb(hex);
+  return (0.299*c.r+0.587*c.g+0.114*c.b)/255;
+}
+function mixHex(hexA,hexB,ratio){
+  var a=hexToRgb(hexA),b=hexToRgb(hexB);
+  return rgbToHex(a.r+(b.r-a.r)*ratio,a.g+(b.g-a.g)*ratio,a.b+(b.b-a.b)*ratio);
+}
+function extractProductTheme(img){
+  if(!img)return;
+  try{
+    var c=document.createElement("canvas");
+    c.width=48;c.height=48;
+    var cx=c.getContext("2d");
+    cx.drawImage(img,0,0,48,48);
+    var d=cx.getImageData(0,0,48,48).data;
+    var rSum=0,gSum=0,bSum=0,wSum=0;
+    var rAll=0,gAll=0,bAll=0,cAll=0;
+    for(var i=0;i<d.length;i+=4){
+      if(d[i+3]<120)continue;
+      var r=d[i],g=d[i+1],b=d[i+2];
+      var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      var sat=mx?(mx-mn)/mx:0;
+      rAll+=r;gAll+=g;bAll+=b;cAll++;
+      /* prioritaskan warna produk yang tidak terlalu putih/abu-abu latar */
+      if(mx<245&&mn>12&&sat>0.18){
+        var wt=0.4+sat*2;
+        rSum+=r*wt;gSum+=g*wt;bSum+=b*wt;wSum+=wt;
+      }
+    }
+    var domHex=wSum>0
+      ?rgbToHex(rSum/wSum,gSum/wSum,bSum/wSum)
+      :(cAll>0?rgbToHex(rAll/cAll,gAll/cAll,bAll/cAll):"#f97316");
+    var lightBg=mixHex(domHex,"#ffffff",0.86);
+    var ctaBg=mixHex(domHex,"#ffffff",0.72);
+    var darkBorder=mixHex(domHex,"#141414",0.48);
+    var darkText=mixHex(domHex,"#111111",0.58);
+    detectedProductColor={
+      bg:lightBg,border:darkBorder,text:darkText,accent:domHex,ctaBg:ctaBg,hex:domHex
+    };
+    $("produkSwatchDot").style.background=domHex;
+    $("produkColorHint").innerHTML="Warna dominan produk terdeteksi: <b style='font-family:monospace'>"+
+      domHex.toUpperCase()+"</b>. Pilih <b>Ikuti warna produk</b> untuk memakainya otomatis, atau ketik kode warna sendiri seperti <code>#fff</code>.";
+    updateLabelPreview();
+  }catch(e){}
+}
+var LABEL_THEMES={
+  krem:{bg:"#FFF8E7",border:"#5b3418",text:"#4a2a12",accent:"#f59e0b",ctaBg:"#ffe3ec"},
+  pink:{bg:"#fff0f5",border:"#8a2b4a",text:"#5c1830",accent:"#ec4899",ctaBg:"#FFF8E7"},
+  ray:{bg:"#14213d",border:"#f97316",text:"#ffffff",accent:"#f97316",ctaBg:"#f97316"}
+};
+function getActiveLabelTheme(warnaKey){
+  var key=warnaKey||radio("labelWarna")||"krem";
+  if(key==="produk")return detectedProductColor;
+  if(key==="custom"){
+    var bg=normalizeHex(customLabelColor.bg)||"#ffffff";
+    var txt=normalizeHex(customLabelColor.text)||(luminance(bg)>0.55?"#14213d":"#ffffff");
+    var isLight=luminance(bg)>0.55;
+    var border=isLight?mixHex(txt,bg,0.15):mixHex(txt,"#f97316",0.45);
+    var accent=isLight?mixHex(txt,"#f97316",0.5):"#fb923c";
+    var ctaBg=isLight?mixHex(bg,accent,0.18):mixHex(bg,"#ffffff",0.16);
+    return {bg:bg,border:border,text:txt,accent:accent,ctaBg:ctaBg};
+  }
+  return LABEL_THEMES[key]||LABEL_THEMES.krem;
+}
+function updateLabelPreview(){
+  var th=getActiveLabelTheme();
+  var m=$("pillDemoMain"),c=$("pillDemoCta");
+  if(m){
+    m.style.background=th.bg;
+    m.style.color=th.text;
+    m.style.borderColor=th.border;
+    m.querySelectorAll(".spark").forEach(function(sp){sp.style.color=th.accent});
+  }
+  if(c){
+    c.style.background=th.ctaBg;
+    c.style.color=th.text;
+    c.style.borderColor=th.border;
+  }
+  $("customSwatchDot").style.background=customLabelColor.bg;
+}
+function applyCustomBg(raw,autoContrast){
+  var norm=normalizeHex(raw);
+  if(!norm)return;
+  customLabelColor.bg=norm;
+  $("labelBgPicker").value=norm;
+  if(autoContrast){
+    var idealTxt=luminance(norm)>0.55?"#14213d":"#ffffff";
+    customLabelColor.text=idealTxt;
+    $("labelTextPicker").value=idealTxt;
+    $("labelTextHex").value=idealTxt;
+  }
+  setRadio("labelWarna","custom");
+  updateLabelPreview();
+}
+function applyCustomText(raw){
+  var norm=normalizeHex(raw);
+  if(!norm)return;
+  customLabelColor.text=norm;
+  $("labelTextPicker").value=norm;
+  setRadio("labelWarna","custom");
+  updateLabelPreview();
+}
+$("labelBgPicker").addEventListener("input",function(){
+  $("labelBgHex").value=this.value;
+  applyCustomBg(this.value,true);
+});
+$("labelBgHex").addEventListener("input",function(){
+  applyCustomBg(this.value,true);
+});
+$("labelTextPicker").addEventListener("input",function(){
+  $("labelTextHex").value=this.value;
+  applyCustomText(this.value);
+});
+$("labelTextHex").addEventListener("input",function(){
+  applyCustomText(this.value);
+});
+document.querySelectorAll(".swatch-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var bg=btn.getAttribute("data-bg"),txt=btn.getAttribute("data-txt");
+    $("labelBgHex").value=bg;
+    $("labelBgPicker").value=bg;
+    $("labelTextHex").value=txt;
+    $("labelTextPicker").value=txt;
+    customLabelColor.bg=bg;
+    customLabelColor.text=txt;
+    setRadio("labelWarna","custom");
+    updateLabelPreview();
+  });
+});
+
+/* ================= alamat IP melayang ================= */
+function ipValid(ip){
+  if(!ip||typeof ip!=="string")return false;
+  ip=ip.trim();
+  if(/^(\d{1,3}\.){3}\d{1,3}$/.test(ip))
+    return ip.split(".").every(function(o){return +o>=0&&+o<=255});
+  return /^[0-9a-fA-F:]+$/.test(ip)&&ip.indexOf(":")>=0;
+}
+function ccValid(cc){
+  return typeof cc==="string"&&/^[A-Za-z]{2}$/.test(cc)&&["XX","T1"].indexOf(cc.toUpperCase())<0;
+}
+function hasilIP(ip,cc,negara,kota){
+  if(!ipValid(ip))return null;
+  return {ip:ip.trim(),countryCode:ccValid(cc)?cc.toUpperCase():"",countryName:negara||"",city:kota||""};
+}
+function parseIpify(d){return d?hasilIP(d.ip,"","",""):null}
+function parseIpwho(d){return (!d||d.success===false)?null:hasilIP(d.ip,d.country_code,d.country,d.city)}
+function parseIpapi(d){return (!d||d.error)?null:hasilIP(d.ip,d.country_code,d.country_name,d.city)}
+function parseFreeIpApi(d){return d?hasilIP(d.ipAddress,d.countryCode,d.countryName,d.cityName):null}
+function parseIpinfo(d){return (!d||d.error)?null:hasilIP(d.ip,d.country,"",d.city)}
+function parseDbIp(d){return d?hasilIP(d.ipAddress||d.ip,d.countryCode,d.countryName,d.city):null}
+function parseBigData(d){
+  if(!d)return null;
+  var cc=d.countryCode||(d.country&&d.country.isoAlpha2)||"";
+  var negara=d.countryName||(d.country&&d.country.name)||"";
+  return hasilIP(d.ipString||d.ip,cc,negara,d.city||"");
+}
+function parseCloudflareTrace(teks){
+  if(!teks||typeof teks!=="string")return null;
+  var map={};
+  teks.split(/\r?\n/).forEach(function(baris){
+    var i=baris.indexOf("=");
+    if(i>0)map[baris.slice(0,i).trim()]=baris.slice(i+1).trim();
+  });
+  return hasilIP(map.ip,map.loc,"","");
+}
+function parseTeksIP(teks){
+  if(!teks||typeof teks!=="string")return null;
+  var m=teks.match(/(\d{1,3}\.){3}\d{1,3}/);
+  if(m)return hasilIP(m[0],"","","");
+  return hasilIP(teks.trim().split(/\s+/)[0],"","","");
+}
+function raceLayananIP(daftar,jalankan,jedaMs){
+  return new Promise(function(resolve,reject){
+    if(!daftar.length){reject(new Error("kosong"));return}
+    var selesai=false,diluncurkan=0,berjalan=0,timer=null;
+    function gagalSatu(){
+      berjalan--;
+      if(!selesai&&diluncurkan>=daftar.length&&berjalan<=0){selesai=true;reject(new Error("semua gagal"))}
+    }
+    function luncurkan(){
+      if(selesai||diluncurkan>=daftar.length)return;
+      var item=daftar[diluncurkan++];berjalan++;
+      var pr;try{pr=jalankan(item)}catch(e){pr=Promise.reject(e)}
+      Promise.resolve(pr).then(function(hasil){
+        if(selesai)return;
+        if(hasil&&ipValid(hasil.ip)){selesai=true;if(timer)clearTimeout(timer);resolve(hasil)}
+        else gagalSatu();
+      },function(){if(!selesai)gagalSatu()});
+      if(!selesai&&diluncurkan<daftar.length)timer=setTimeout(luncurkan,jedaMs==null?450:jedaMs);
+    }
+    luncurkan();
+  });
+}
+function flagEmoji(cc){
+  if(!ccValid(cc))return "🌐";
+  cc=cc.toUpperCase();
+  return String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65);
+}
+function namaNegara(cc){
+  try{if(window.Intl&&Intl.DisplayNames)return new Intl.DisplayNames(["id"],{type:"region"}).of(cc)||cc}catch(e){}
+  return cc;
+}
+function fetchTimeout(url,ms){
+  return new Promise(function(resolve,reject){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var selesai=false;
+    var timer=setTimeout(function(){
+      if(selesai)return;selesai=true;
+      if(ctrl)try{ctrl.abort()}catch(e){}
+      reject(new Error("timeout"));
+    },ms||4000);
+    var opsi={cache:"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",
+      headers:{"Accept":"application/json,text/plain,*/*"}};
+    if(ctrl)opsi.signal=ctrl.signal;
+    fetch(url,opsi).then(function(r){
+      if(selesai)return;selesai=true;clearTimeout(timer);
+      if(!r.ok)throw new Error("http "+r.status);
+      resolve(r);
+    },function(e){if(selesai)return;selesai=true;clearTimeout(timer);reject(e)});
+  });
+}
+var LAYANAN_IP=[
+  {url:"https://ipwho.is/",jenis:"json",parse:parseIpwho},
+  {url:"https://freeipapi.com/api/json",jenis:"json",parse:parseFreeIpApi},
+  {url:"https://api.bigdatacloud.net/data/client-info",jenis:"json",parse:parseBigData},
+  {url:"https://api.db-ip.com/v2/free/self",jenis:"json",parse:parseDbIp},
+  {url:"https://ipapi.co/json/",jenis:"json",parse:parseIpapi},
+  {url:"https://ipinfo.io/json",jenis:"json",parse:parseIpinfo},
+  {url:"https://www.cloudflare.com/cdn-cgi/trace",jenis:"text",parse:parseCloudflareTrace},
+  {url:"https://api64.ipify.org?format=json",jenis:"json",parse:parseIpify},
+  {url:"https://api.ipify.org?format=json",jenis:"json",parse:parseIpify},
+  {url:"https://icanhazip.com",jenis:"text",parse:parseTeksIP}
+];
+function cobaSatuIP(layanan){
+  return fetchTimeout(layanan.url,4000).then(function(r){
+    return layanan.jenis==="text"?r.text():r.json();
+  }).then(function(data){try{return layanan.parse(data)}catch(e){return null}});
+}
+var ipSedangCek=false;
+function cekIP(otomatisUlang){
+  if(ipSedangCek)return;
+  ipSedangCek=true;
+  var chip=$("ipChip");chip.classList.remove("ok");
+  $("ipFlag").textContent="🌐";$("ipText").textContent="IP: mengecek…";$("ipCountry").textContent="";
+  raceLayananIP(LAYANAN_IP,cobaSatuIP,450).then(function(hasil){
+    ipSedangCek=false;
+    $("ipText").textContent="IP: "+hasil.ip;chip.classList.add("ok");
+    if(hasil.countryCode){
+      $("ipFlag").textContent=flagEmoji(hasil.countryCode);
+      $("ipCountry").textContent=(hasil.countryName||namaNegara(hasil.countryCode))+(hasil.city?" · "+hasil.city:"");
+    }else $("ipCountry").textContent="ketuk untuk cek ulang";
+  },function(){
+    ipSedangCek=false;
+    $("ipFlag").textContent="🌐";$("ipText").textContent="IP: tidak terdeteksi";$("ipCountry").textContent="ketuk untuk cek ulang";
+    if(!otomatisUlang)setTimeout(function(){cekIP(true)},3000);
+  });
+}
+$("ipChip").addEventListener("click",function(){cekIP(false)});
+cekIP(false);
+
+/* ================= tab ================= */
+var TABS=[
+  {btn:"tabBtnForm",panel:"tabForm"},
+  {btn:"tabBtnAtm",panel:"tabAtm"},
+  {btn:"tabBtnRiwayat",panel:"tabRiwayat"},
+  {btn:"tabBtnDownload",panel:"tabDownload"}
+];
+function showTab(panelId){
+  TABS.forEach(function(t){
+    var aktif=t.panel===panelId;
+    $(t.btn).setAttribute("aria-selected",aktif?"true":"false");
+    $(t.panel).hidden=!aktif;
+  });
+}
+TABS.forEach(function(t){
+  $(t.btn).addEventListener("click",function(){showTab(t.panel);window.scrollTo(0,0)});
+});
+
+/* ================= tombol atas / bawah ================= */
+$("btnTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+$("btnDown").addEventListener("click",function(){
+  if(!$("tabForm").hidden){$("cardHasil").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(!$("tabAtm").hidden){$("cardAtmHasil").scrollIntoView({behavior:"smooth",block:"start"});return}
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+});
+
+/* ================= upload gambar ================= */
+function uploadStore(setName){
+  if(setName==="atm")return{
+    imgs:atmImgs,names:atmNames,
+    prev:{produk:"prevAtmProduk",tokoh:"prevAtmTokoh",background:"prevAtmBg",rincian:"prevAtmRincian"},
+    up:{produk:"upAtmProduk",tokoh:"upAtmTokoh",background:"upAtmBg",rincian:"upAtmRincian"},
+    update:function(){updateAtmCheck()}
+  };
+  return{
+    imgs:imgs,names:names,
+    prev:{produk:"prevProduk",tokoh:"prevTokoh",background:"prevBg",rincian:"prevRincian",wm:"prevWm"},
+    up:{produk:"upProduk",tokoh:"upTokoh",background:"upBg",rincian:"upRincian",wm:"upWm"},
+    update:function(){updateCheck()}
+  };
+}
+function setPreview(key,img,label,metaText,setName){
+  var store=uploadStore(setName);
+  var prev=$(store.prev[key]);
+  var up=$(store.up[key]);
+  prev.innerHTML="";
+  var im=document.createElement("img");im.alt="Preview "+label;im.src=img.src;
+  var meta=document.createElement("div");meta.className="meta";
+  var name=document.createElement("div");name.className="fname";name.textContent=store.names[key];
+  var size=document.createElement("div");size.className="fsize";size.textContent=metaText;
+  var rm=document.createElement("button");rm.type="button";rm.className="remove";rm.textContent="Hapus";
+  rm.setAttribute("aria-label","Hapus "+label);
+  rm.addEventListener("click",function(){
+    store.imgs[key]=null;store.names[key]="";
+    prev.classList.remove("show");prev.innerHTML="";
+    if(up)up.style.display="";
+    store.update();
+  });
+  meta.appendChild(name);meta.appendChild(size);meta.appendChild(rm);
+  prev.appendChild(im);prev.appendChild(meta);
+  prev.classList.add("show");
+  if(up)up.style.display="none";
+}
+function bindImage(inputId,key,label,setName){
+  var input=$(inputId);
+  var store=uploadStore(setName);
+  input.addEventListener("change",function(){
+    var f=input.files&&input.files[0];
+    if(!f)return;
+    if(f.type.indexOf("image/")!==0){
+      toast("File “"+f.name+"” bukan gambar. Pilih file JPG, PNG, atau WEBP ya.");
+      input.value="";return;
+    }
+    var url=URL.createObjectURL(f);
+    var img=new Image();
+    img.onload=function(){
+      store.imgs[key]=img;store.names[key]=f.name;
+      setPreview(key,img,label,fmtSize(f.size)+" · siap di-generate",setName);
+      if(!setName&&key==="produk")extractProductTheme(img);
+      store.update();
+    };
+    img.onerror=function(){toast("Gambar “"+f.name+"” tidak bisa dibaca browser ini.")};
+    img.src=url;
+    input.value="";
+  });
+}
+bindImage("fileProduk","produk","gambar produk");
+bindImage("fileTokoh","tokoh","gambar tokoh");
+bindImage("fileBg","background","gambar background");
+bindImage("fileRincian","rincian","screenshot rincian");
+bindImage("fileWm","wm","logo watermark");
+bindImage("fileAtmProduk","produk","gambar produk ATM","atm");
+bindImage("fileAtmTokoh","tokoh","gambar tokoh ATM","atm");
+bindImage("fileAtmBg","background","gambar background ATM","atm");
+bindImage("fileAtmRincian","rincian","screenshot rincian ATM","atm");
+
+function renderVidListUmum(listId,videos,afterRemove){
+  var ul=$(listId);ul.innerHTML="";
+  videos.forEach(function(f,i){
+    var li=document.createElement("li");
+    var n=document.createElement("span");n.className="fname";n.textContent=(i+1)+". "+f.name;
+    var s=document.createElement("span");s.className="fsize";s.textContent=fmtSize(f.size);
+    var rm=document.createElement("button");rm.type="button";rm.className="remove";rm.textContent="Hapus";
+    rm.setAttribute("aria-label","Hapus video referensi "+f.name);
+    rm.addEventListener("click",function(){
+      videos.splice(i,1);
+      renderVidListUmum(listId,videos,afterRemove);
+      if(afterRemove)afterRemove();
+    });
+    li.appendChild(n);li.appendChild(s);li.appendChild(rm);ul.appendChild(li);
+  });
+}
+function renderVidList(){renderVidListUmum("vidList",refVideos,function(){updateCheck()})}
+function renderAtmVidList(){renderVidListUmum("atmVidList",atmRefVideos,function(){bacaDurasiAtmRef();updateAtmCheck()})}
+function bindRefVideos(inputId,isAtm){
+  $(inputId).addEventListener("change",function(){
+    var picked=Array.prototype.slice.call(this.files||[]);
+    var bukanVideo=picked.filter(function(f){return f.type.indexOf("video/")!==0});
+    picked=picked.filter(function(f){return f.type.indexOf("video/")===0});
+    if(bukanVideo.length)toast("“"+bukanVideo[0].name+"” bukan file video, jadi tidak dimasukkan.");
+    if(picked.length>5){toast("Video referensi maksimal 5 — yang dipakai 5 pertama saja ya.");picked=picked.slice(0,5)}
+    if(isAtm){
+      atmRefVideos.length=0;picked.forEach(function(f){atmRefVideos.push(f)});
+      renderAtmVidList();bacaDurasiAtmRef();updateAtmCheck();
+    }else{
+      refVideos.length=0;picked.forEach(function(f){refVideos.push(f)});
+      renderVidList();updateCheck();
+    }
+    this.value="";
+  });
+}
+bindRefVideos("fileRef",false);
+bindRefVideos("fileAtmRef",true);
+function bacaDurasiAtmRef(){
+  atmRefDuration=0;
+  var hint=$("atmRefHint");
+  if(!atmRefVideos.length){
+    if(hint)hint.textContent="Opsional. Tanpa video referensi, durasi default 10 detik. Jika diupload, durasi menyesuaikan video referensi pertama (5–30 detik).";
+    return;
+  }
+  var url=URL.createObjectURL(atmRefVideos[0]);
+  var v=document.createElement("video");v.preload="metadata";
+  v.onloadedmetadata=function(){
+    if(v.duration&&isFinite(v.duration)){
+      atmRefDuration=clamp(Math.round(v.duration),5,30);
+      if(hint)hint.textContent="Video referensi pertamamu ±"+Math.round(v.duration)+" detik — video ATM akan dirender dengan durasi "+atmRefDuration+" detik.";
+    }
+    URL.revokeObjectURL(url);updateAtmCheck();
+  };
+  v.onerror=function(){URL.revokeObjectURL(url)};
+  v.src=url;
+}
+
+/* ================= sub-form & checklist ================= */
+function syncSubs(){
+  $("subRef").classList.toggle("show",radio("ref")==="ada");
+  var wm=radio("wm");
+  $("subWm").classList.toggle("show",wm!=="tidak");
+  $("wmTeksWrap").style.display=wm==="teks"?"block":"none";
+  $("wmLogoWrap").style.display=wm==="logo"?"block":"none";
+  $("subNarasi").classList.toggle("show",radio("narasi")==="sendiri");
+  $("subDurasi").classList.toggle("show",radio("durasi")==="sendiri");
+}
+function syncAtmSubs(){
+  $("subAtmBg").classList.toggle("show",radio("atmBgMode")==="upload");
+}
+document.querySelectorAll('input[type=radio]').forEach(function(r){
+  r.addEventListener("change",function(){
+    syncSubs();syncAtmSubs();updateLabelPreview();updateCheck();updateAtmCheck();
+  });
+});
+$("wmOpacity").addEventListener("input",function(){$("wmOpacityOut").textContent=this.value+"%"});
+["namaProduk","teksRincian","teksNarasi","teksRevisi","wmTeks","durasiSendiri"].forEach(function(id){
+  $(id).addEventListener("input",updateCheck);
+});
+["atmNamaProduk","atmTeksRincian"].forEach(function(id){
+  $(id).addEventListener("input",updateAtmCheck);
+});
+function durasiPilihan(){
+  if(radio("durasi")==="sendiri"){
+    var v=parseInt($("durasiSendiri").value,10);
+    return isNaN(v)?0:clamp(v,5,30);
+  }
+  return parseInt(radio("durasi"),10)||10;
+}
+function namaWarnaLabel(w){
+  if(w==="produk")return "ikuti warna produk ("+detectedProductColor.hex.toUpperCase()+")";
+  if(w==="custom")return "kustom (latar "+customLabelColor.bg.toUpperCase()+", teks "+customLabelColor.text.toUpperCase()+")";
+  return {krem:"krem-cokelat referensi",pink:"pink-krem",ray:"navy-oranye Ray"}[w]||"krem-cokelat referensi";
+}
+function updateCheck(){
+  var rincianAda=!!imgs.rincian||$("teksRincian").value.trim().length>0;
+  var wm=radio("wm");
+  var wmOk=wm==="tidak"||(wm==="teks"&&$("wmTeks").value.trim().length>0)||(wm==="logo"&&!!imgs.wm);
+  var narasiOk=radio("narasi")==="buatkan"||$("teksNarasi").value.trim().length>0;
+  var items=[
+    {ok:!!imgs.produk,txt:imgs.produk?"Gambar produk siap ("+names.produk+")":"Gambar produk belum ada (poin 1, wajib) — atau muat contoh"},
+    {ok:!!imgs.tokoh,txt:imgs.tokoh?"Gambar tokoh siap":"Tokoh kosong — video tetap jalan tanpa tokoh (poin 2)"},
+    {ok:!!imgs.background,txt:imgs.background?"Background siap":"Background kosong — dipakai latar gradasi (poin 3)"},
+    {ok:rincianAda,txt:rincianAda?"Rincian produk ada":"Rincian kosong — narasi dibuat dari nama produk saja (poin 4)"},
+    {ok:wmOk,warn:!wmOk,txt:wmOk?"Watermark beres":"Watermark dipilih tapi isinya belum lengkap (poin 9)"},
+    {ok:narasiOk,warn:!narasiOk,txt:narasiOk?"Narasi beres":"Narasi ketik sendiri masih kosong (poin 10)"},
+    {ok:true,txt:"Warna label motion graphic: "+namaWarnaLabel(radio("labelWarna"))},
+    {ok:durasiPilihan()>0,warn:durasiPilihan()<=0,txt:durasiPilihan()>0?"Durasi "+durasiPilihan()+" detik, format 9:16":"Durasi ketik sendiri belum diisi (poin 12)"}
+  ];
+  var ul=$("checkList");ul.innerHTML="";
+  items.forEach(function(it){
+    var li=document.createElement("li");
+    li.className=it.ok?"ok":(it.warn?"warn":"");
+    var ic=document.createElement("span");ic.className="ic";ic.textContent=it.ok?"✓":(it.warn?"!":"·");
+    var tx=document.createElement("span");tx.textContent=it.txt;
+    li.appendChild(ic);li.appendChild(tx);ul.appendChild(li);
+  });
+}
+
+/* ================= gambar contoh bawaan ================= */
+function canvasImage(w,h,draw){
+  return new Promise(function(resolve){
+    var c=document.createElement("canvas");c.width=w;c.height=h;
+    draw(c.getContext("2d"),w,h);
+    var img=new Image();
+    img.onload=function(){resolve(img)};
+    img.src=c.toDataURL("image/png");
+  });
+}
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function contohImages(){
+  var produk=canvasImage(900,560,function(ctx,w,h){
+    ctx.fillStyle="#fdf6ec";ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#e8dcc8";ctx.fillRect(0,h-90,w,90);
+    ctx.fillStyle="#f97316";rr(ctx,70,120,760,300,46);ctx.fill();
+    ctx.fillStyle="#14213d";rr(ctx,70,330,760,90,40);ctx.fill();
+    ctx.fillStyle="#bfe3ff";
+    for(var i=0;i<5;i++){rr(ctx,105+i*128,155,104,105,16);ctx.fill()}
+    rr(ctx,745,155,62,150,16);ctx.fill();
+    ctx.fillStyle="#fff7e6";ctx.beginPath();ctx.arc(800,345,20,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(800,345,34,0,7);ctx.fillStyle="rgba(255,220,120,.35)";ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.font="800 54px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText("MORPHIN JB5",105,322);
+    ctx.font="700 30px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#b45309";
+    ctx.fillText("QQ TRANS · LAMPU BISA NYALA",105,100);
+    [200,690].forEach(function(cx){
+      ctx.fillStyle="#1c2436";ctx.beginPath();ctx.arc(cx,430,58,0,7);ctx.fill();
+      ctx.fillStyle="#cbd5e1";ctx.beginPath();ctx.arc(cx,430,26,0,7);ctx.fill();
+    });
+    ctx.fillStyle="#5b6b85";ctx.font="600 24px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText("gambar contoh bawaan Ray Affiliate",105,530);
+  });
+  var tokoh=canvasImage(560,760,function(ctx,w,h){
+    ctx.fillStyle="#dbeafe";ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#f2c49b";ctx.beginPath();ctx.arc(280,235,118,0,7);ctx.fill();
+    ctx.fillStyle="#14213d";ctx.beginPath();ctx.arc(280,190,122,Math.PI,0);ctx.fill();
+    rr(ctx,150,168,260,34,17);ctx.fill();
+    ctx.fillStyle="#f97316";ctx.font="800 34px 'Plus Jakarta Sans',sans-serif";
+    ctx.textAlign="center";ctx.fillText("RAY",280,196);ctx.textAlign="left";
+    ctx.fillStyle="#14213d";
+    ctx.beginPath();ctx.arc(238,245,11,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(322,245,11,0,7);ctx.fill();
+    ctx.strokeStyle="#14213d";ctx.lineWidth=8;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(280,278,42,0.25,Math.PI-0.25);ctx.stroke();
+    ctx.fillStyle="#f97316";rr(ctx,140,385,280,300,60);ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.font="800 40px 'Plus Jakarta Sans',sans-serif";
+    ctx.textAlign="center";ctx.fillText("RAY",280,520);
+    ctx.font="700 28px 'Plus Jakarta Sans',sans-serif";ctx.fillText("AFFILIATE",280,562);
+    ctx.textAlign="left";
+    ctx.fillStyle="#5b6b85";ctx.font="600 22px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText("tokoh contoh bawaan",150,730);
+  });
+  var bg=canvasImage(720,1280,function(ctx,w,h){
+    var g=ctx.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,"#1d3a6e");g.addColorStop(.55,"#2c5f8a");g.addColorStop(1,"#f2a65a");
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="rgba(255,214,140,.9)";ctx.beginPath();ctx.arc(560,300,86,0,7);ctx.fill();
+    ctx.fillStyle="rgba(20,33,61,.55)";
+    [[0,760,180,520],[150,680,150,600],[520,720,200,560],[390,800,160,480]].forEach(function(b){
+      ctx.fillRect(b[0],b[1],b[2],b[3]);
+    });
+    ctx.fillStyle="rgba(255,230,160,.85)";
+    for(var i=0;i<46;i++)ctx.fillRect(20+((i*137)%680),720+((i*89)%420),12,16);
+    ctx.fillStyle="#14213d";ctx.fillRect(0,1150,w,130);
+    ctx.fillStyle="#f8fafc";
+    for(var x=10;x<w;x+=90)ctx.fillRect(x,1208,52,10);
+  });
+  return Promise.all([produk,tokoh,bg]);
+}
+$("btnContoh").addEventListener("click",function(){
+  $("namaProduk").value="Miniatur Bus Morphin JB5 QQ Trans";
+  $("teksRincian").value="Miniatur Bus Morphin JB5 QQ Trans, lampu bisa nyala, mulai Rp85.000, ukuran 28×6×10 cm, pre-order maks. 3 hari, tanpa suara/buka-bukaan";
+  setRadio("ref","tidak");setRadio("narasiRef","variasikan");setRadio("visualRef","persis");
+  setRadio("suara","narator");setRadio("wm","tidak");
+  $("wmTeks").value="@tokoku";setRadio("wmPosisi","pojok kanan atas");setRadio("wmGerak","diam");
+  $("wmOpacity").value=50;$("wmOpacityOut").textContent="50%";
+  setRadio("narasi","buatkan");setRadio("subtitle","motion");setRadio("labelWarna","produk");
+  setRadio("durasi","10");setRadio("seo","ya");
+  $("teksRevisi").value="";
+  syncSubs();
+  contohImages().then(function(list){
+    imgs.produk=list[0];names.produk="contoh-produk-miniatur-bus.png";
+    imgs.tokoh=list[1];names.tokoh="contoh-tokoh-ray.png";
+    imgs.background=list[2];names.background="contoh-background-kota.png";
+    setPreview("produk",list[0],"gambar produk","gambar contoh bawaan · siap di-generate");
+    setPreview("tokoh",list[1],"gambar tokoh","gambar contoh bawaan · siap di-generate");
+    setPreview("background",list[2],"gambar background","gambar contoh bawaan · siap di-generate");
+    extractProductTheme(list[0]);
+    updateCheck();
+    toast("Contoh Miniatur Bus dimuat lengkap. Tinggal tekan poin 15 Generate Video Sekarang.");
+    $("cardGenerate").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+$("btnReset").addEventListener("click",function(){
+  $("orderForm").reset();
+  ["produk","tokoh","background","rincian","wm"].forEach(function(k){imgs[k]=null;names[k]=""});
+  refVideos.length=0;renderVidList();
+  [["prevProduk","upProduk"],["prevTokoh","upTokoh"],["prevBg","upBg"],
+   ["prevRincian","upRincian"],["prevWm","upWm"]].forEach(function(pair){
+    $(pair[0]).classList.remove("show");$(pair[0]).innerHTML="";
+    $(pair[1]).style.display="";
+  });
+  $("wmOpacityOut").textContent="50%";
+  syncSubs();updateLabelPreview();updateCheck();
+  toast("Form dikosongkan, pilihan kembali ke default ★.");
+});
+
+/* ================= narasi & caption ================= */
+function buatNarasi(opts){
+  opts=opts||{};
+  var sendiri=opts.sendiri!==undefined?opts.sendiri:(radio("narasi")==="sendiri"?$("teksNarasi").value:"");
+  if(sendiri&&sendiri.trim())return sendiri.trim().replace(/\s+/g," ");
+  var nama=(opts.nama!==undefined?opts.nama:$("namaProduk").value).trim()||"produk ini";
+  var rincian=(opts.rincian!==undefined?opts.rincian:$("teksRincian").value).trim().replace(/\s+/g," ");
+  var isi=rincian?rincian.replace(/[.。]+$/,"")+".":nama+" ini detailnya niat, cocok buat koleksi dan pajangan.";
+  if(isi.length>150)isi=isi.slice(0,147).replace(/\s+\S*$/,"")+"…";
+  var hook=(opts.persis!==undefined?opts.persis:radio("narasiRef")==="persis")
+    ?"Kirain cuma pajangan biasa?"
+    :"Meja kamu sepi? Nih, ada yang baru!";
+  return hook+" Koleksi gitu-gitu aja bikin bosan. "+isi+" Cek keranjang sekarang sebelum kehabisan!";
+}
+function buatCaption(narasi,namaOverride,rincianOverride){
+  var nama=(namaOverride!==undefined?namaOverride:$("namaProduk").value).trim()||"Produk affiliate";
+  var rincian=(rincianOverride!==undefined?rincianOverride:$("teksRincian").value).trim().replace(/\s+/g," ");
+  var kata=nama.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean);
+  var tags=[];
+  function addTag(t){t="#"+t.replace(/[^a-z0-9]/g,"");if(t.length>2&&tags.indexOf(t)<0)tags.push(t)}
+  if(/bus|jb5|jetbus/i.test(nama+rincian)){
+    return ["Miniatur bus JB5 ini lampunya bisa nyala, kirain cuma pajangan!",
+      "Morphin JB5 QQ Trans panjang 28 cm, detail livery-nya niat buat meja/koleksi.",
+      "Mulai Rp85.000 — cek keranjang!",
+      "Ukuran 28×6×10 cm, pre-order maks. 3 hari, tanpa suara/buka-bukaan.",
+      "#miniaturbus #bismania #jetbus5 #racuntiktok #qqtrans"].join("\n");
+  }
+  addTag(kata.slice(0,2).join(""));addTag(kata[0]||"produk");
+  ["racuntiktok","cekkeranjang","affiliate"].forEach(addTag);
+  var lines=[nama+" — cek detailnya di video ini!"];
+  if(rincian)lines.push(rincian);
+  lines.push("Cek keranjang sekarang sebelum kehabisan!");
+  lines.push(tags.slice(0,5).join(" "));
+  return lines.join("\n");
+}
+function srtTime(s){
+  var ms=Math.floor((s%1)*1000),sec=Math.floor(s)%60,min=Math.floor(s/60)%60,hr=Math.floor(s/3600);
+  function p(n,l){return String(n).padStart(l,"0")}
+  return p(hr,2)+":"+p(min,2)+":"+p(sec,2)+","+p(ms,3);
+}
+function buatSrt(chunks){
+  return chunks.map(function(c,i){
+    return (i+1)+"\n"+srtTime(c.start)+" --> "+srtTime(c.end)+"\n"+c.text+"\n";
+  }).join("\n");
+}
+
+/* ================= riwayat terdownload ================= */
+var LS_KEY="rayAffiliateDownloads.v1";
+var riwayat=[];
+var sessionFiles={};
+try{
+  var raw=localStorage.getItem(LS_KEY);
+  if(raw)riwayat=JSON.parse(raw)||[];
+}catch(e){riwayat=[]}
+function simpanRiwayat(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(riwayat))}catch(e){}
+}
+function renderRiwayat(){
+  var ul=$("riwayatList");ul.innerHTML="";
+  $("riwayatEmpty").hidden=riwayat.length>0;
+  $("riwayatActions").hidden=riwayat.length===0;
+  var badge=$("riwayatBadge");
+  badge.hidden=riwayat.length===0;
+  badge.textContent=String(riwayat.length);
+  riwayat.slice().reverse().forEach(function(item){
+    var li=document.createElement("li");
+    var no=document.createElement("span");no.className="no";no.textContent="#"+item.no;
+    var grow=document.createElement("div");grow.className="grow";
+    var fn=document.createElement("div");fn.className="fname";fn.textContent=item.filename;
+    var fm=document.createElement("div");fm.className="fmeta";
+    fm.textContent="No. "+item.no+" · "+item.when+" · "+item.duration+" detik · "+item.size+" · "+item.format;
+    grow.appendChild(fn);grow.appendChild(fm);
+    li.appendChild(no);li.appendChild(grow);
+    var sess=sessionFiles[item.no];
+    if(sess){
+      var b=document.createElement("button");
+      b.type="button";b.className="btn btn-ok";b.textContent="⬇ Download Ulang";
+      b.setAttribute("aria-label","Download ulang video nomor "+item.no);
+      b.addEventListener("click",function(){triggerDownload(sess.url,sess.filename)});
+      li.appendChild(b);
+    }else{
+      var note=document.createElement("span");
+      note.className="fmeta";note.textContent="file di folder Download kamu";
+      li.appendChild(note);
+    }
+    ul.appendChild(li);
+  });
+}
+$("btnClearRiwayat").addEventListener("click",function(){
+  riwayat=[];simpanRiwayat();renderRiwayat();
+  toast("Daftar riwayat dihapus. File videonya tetap ada di folder Download kamu.");
+});
+function triggerDownload(url,filename){
+  var a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function downloadBlob(blob,filename){
+  var url=URL.createObjectURL(blob);
+  triggerDownload(url,filename);
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+
+/* ================= mesin generate video 9:16 ================= */
+var W=720,H=1280;
+var canvas=$("renderCanvas"),ctx=canvas.getContext("2d");
+var generating=false,cancelled=false;
+var currentResult=null;
+
+function coverDraw(img,x,y,w,h,zoom,panX,panY){
+  var scale=Math.max(w/img.width,h/img.height)*(zoom||1);
+  var dw=img.width*scale,dh=img.height*scale;
+  var dx=x+(w-dw)/2+(panX||0),dy=y+(h-dh)/2+(panY||0);
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  ctx.drawImage(img,dx,dy,dw,dh);ctx.restore();
+}
+function containDraw(img,x,y,w,h){
+  var scale=Math.min(w/img.width,h/img.height);
+  var dw=img.width*scale,dh=img.height*scale;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+  return {x:x+(w-dw)/2,y:y+(h-dh)/2,w:dw,h:dh};
+}
+function wrapText(text,maxWidth){
+  var words=text.split(/\s+/),lines=[],line="";
+  words.forEach(function(word){
+    var test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}
+    else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function chunkNarasi(narasi,dur){
+  var words=narasi.split(/\s+/).filter(Boolean);
+  var perChunk=4,chunks=[],usable=Math.max(dur-0.4,1);
+  for(var i=0;i<words.length;i+=perChunk){
+    var slice=words.slice(i,i+perChunk);
+    chunks.push({
+      text:slice.join(" "),
+      start:usable*i/words.length,
+      end:usable*Math.min(i+perChunk,words.length)/words.length
+    });
+  }
+  if(chunks.length)chunks[chunks.length-1].end=dur;
+  return chunks;
+}
+function sparkle(x,y,r,color){
+  ctx.save();ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);
+  ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();ctx.restore();
+}
+function easeOutBack(x){
+  x=clamp(x,0,1);var c=1.70158;
+  return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);
+}
+function detailLabelsDari(opt){
+  if(opt.detailLabels&&opt.detailLabels.length)return opt.detailLabels;
+  var dariRincian=(opt.rincian||"").split(/[,;]/).map(function(x){return x.trim().toUpperCase()})
+    .filter(function(x){return x.length>=4&&x.length<=28});
+  var labels=dariRincian.slice(0,3);
+  var cadangan=["DETAIL SIMPEL","COCOK BUAT KAMU","CEK KERANJANG"];
+  while(labels.length<3)labels.push(cadangan[labels.length]);
+  return labels;
+}
+function gambarPillLabel(lines,cx,cy,theme,scale,fontPx,rotasi,bgOverride){
+  ctx.save();
+  ctx.translate(cx,cy);ctx.rotate(rotasi||0);ctx.scale(scale,scale);
+  ctx.font="800 "+fontPx+"px 'Plus Jakarta Sans',sans-serif";
+  var lh=fontPx*1.18,boxW=0;
+  lines.forEach(function(l){boxW=Math.max(boxW,ctx.measureText(l).width)});
+  boxW=Math.min(664,boxW+64);
+  var boxH=lines.length*lh+30;
+  ctx.shadowColor="rgba(60,32,8,.35)";ctx.shadowBlur=16;ctx.shadowOffsetY=6;
+  ctx.fillStyle=bgOverride||theme.bg;
+  rr(ctx,-boxW/2,-boxH/2,boxW,boxH,Math.min(44,boxH/2));ctx.fill();
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.strokeStyle=theme.border;ctx.lineWidth=4.5;
+  rr(ctx,-boxW/2,-boxH/2,boxW,boxH,Math.min(44,boxH/2));ctx.stroke();
+  ctx.strokeStyle=theme.accent;ctx.lineWidth=4;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(-boxW/2-26,-8);ctx.lineTo(-boxW/2-10,-8);
+  ctx.moveTo(boxW/2+10,-8);ctx.lineTo(boxW/2+26,-8);
+  ctx.stroke();
+  sparkle(-boxW/2+4,-boxH/2+2,13,theme.accent);
+  sparkle(boxW/2-4,boxH/2-2,11,theme.accent);
+  ctx.fillStyle=theme.text;ctx.textAlign="center";
+  lines.forEach(function(l,i){ctx.fillText(l,0,-boxH/2+lh*(i+1)-fontPx*0.28+8)});
+  ctx.restore();
+  return {w:boxW,h:boxH};
+}
+function panahLengkung(x1,y1,x2,y2,color){
+  ctx.save();
+  ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap="round";
+  var mx=(x1+x2)/2,my=Math.min(y1,y2)-56;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();
+  var ang=Math.atan2(y2-my,x2-mx);
+  ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-20*Math.cos(ang-0.45),y2-20*Math.sin(ang-0.45));
+  ctx.lineTo(x2-20*Math.cos(ang+0.45),y2-20*Math.sin(ang+0.45));
+  ctx.closePath();ctx.fill();
+  sparkle(mx,my-8,11,color);
+  ctx.restore();
+}
+function drawFrameAtm(t,opt,imgSet){
+  var dur=opt.dur,p=t/dur;
+  var specStart=dur-Math.max(2.2,dur*0.28);
+  if(imgSet.background){
+    coverDraw(imgSet.background,0,0,W,H,1.05+0.05*p,0,0);
+    ctx.fillStyle="rgba(255,250,242,.45)";ctx.fillRect(0,0,W,H);
+  }else{
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#fdf8ef");g.addColorStop(.55,"#f6ecdb");g.addColorStop(1,"#ecdcc2");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=.10;ctx.fillStyle="#b98d5f";
+    for(var i=0;i<5;i++){
+      ctx.beginPath();ctx.ellipse(W*(0.12+i*0.2),H*0.86,150,44,-0.25,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+  var namaKecil=(opt.nama||"pretty product").toLowerCase();
+  if(namaKecil.length>34)namaKecil=namaKecil.slice(0,34).trim();
+  ctx.save();
+  ctx.textAlign="center";ctx.fillStyle="#6b4a2f";
+  try{ctx.letterSpacing="3px"}catch(e){}
+  ctx.font="600 31px 'Plus Jakarta Sans',sans-serif";
+  ctx.globalAlpha=clamp(t/0.6,0,1)*0.92;
+  ctx.fillText(namaKecil+" ♡",W/2,104);
+  ctx.globalAlpha=clamp(t/0.6,0,1)*0.5;
+  ctx.fillRect(W/2-56,126,112,2);
+  ctx.restore();
+
+  var masuk=easeOutBack(clamp(t/0.55,0,1));
+  var putar=Math.sin(t*0.85)*0.038;
+  var skala=(0.94+0.06*masuk)*(1+0.045*Math.sin(t*0.85+0.6));
+  var pw=596*skala,ph=700*skala;
+  var px=W/2-pw/2,py=196+Math.sin(t*1.1)*10;
+  ctx.save();ctx.fillStyle="rgba(107,74,47,.20)";
+  ctx.beginPath();ctx.ellipse(W/2,py+ph+34,pw*0.36,26,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.translate(W/2,py+ph/2);ctx.rotate(putar);ctx.translate(-W/2,-(py+ph/2));
+  ctx.shadowColor="rgba(107,74,47,.32)";ctx.shadowBlur=38;ctx.shadowOffsetY=18;
+  ctx.fillStyle="#ffffff";rr(ctx,px-12,py-12,pw+24,ph+24,34);ctx.fill();
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.save();rr(ctx,px,py,pw,ph,26);ctx.clip();
+  ctx.fillStyle="#fffdf8";ctx.fillRect(px,py,pw,ph);
+  if(imgSet.produk)containDraw(imgSet.produk,px,py,pw,ph);
+  ctx.restore();ctx.restore();
+
+  if(imgSet.tokoh&&t<specStart){
+    var tw=168,th=212,tx=44,ty=H-th-118+Math.sin(t*1.7)*7;
+    ctx.save();
+    ctx.translate(tx+tw/2,ty+th);ctx.rotate(Math.sin(t*1.7)*0.03);ctx.translate(-(tx+tw/2),-(ty+th));
+    ctx.shadowColor="rgba(107,74,47,.35)";ctx.shadowBlur=22;ctx.shadowOffsetY=10;
+    rr(ctx,tx,ty,tw,th,26);ctx.clip();
+    coverDraw(imgSet.tokoh,tx,ty,tw,th,1.02,0,0);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(tx+tw/2,ty+th);ctx.rotate(Math.sin(t*1.7)*0.03);ctx.translate(-(tx+tw/2),-(ty+th));
+    ctx.strokeStyle="#ffffff";ctx.lineWidth=5;rr(ctx,tx,ty,tw,th,26);ctx.stroke();
+    ctx.restore();
+  }
+  if(t<specStart){
+    ctx.save();ctx.textAlign="center";ctx.fillStyle="#8a6238";
+    try{ctx.letterSpacing="4px"}catch(e){}
+    ctx.font="700 24px 'Plus Jakarta Sans',sans-serif";
+    ctx.globalAlpha=0.55+0.35*Math.sin(t*2.2);
+    ctx.fillText("· cek keranjang ·",W/2+(imgSet.tokoh?86:0),H-64);
+    ctx.restore();
+  }
+  if(t>=specStart){
+    var masukSpec=clamp((t-specStart)/0.45,0,1),ease=1-Math.pow(1-masukSpec,3);
+    ctx.save();
+    ctx.fillStyle="rgba(74,48,26,"+(0.34*ease)+")";ctx.fillRect(0,0,W,H);
+    var cardX=52,cardW=W-104,cardH=812,cardY=196+(1-ease)*130;
+    ctx.shadowColor="rgba(74,48,26,.4)";ctx.shadowBlur=36;ctx.shadowOffsetY=16;
+    ctx.fillStyle="#fffaf2";rr(ctx,cardX,cardY,cardW,cardH,38);ctx.fill();
+    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.strokeStyle="#e4d3b8";ctx.lineWidth=2.5;rr(ctx,cardX,cardY,cardW,cardH,38);ctx.stroke();
+    ctx.textAlign="center";ctx.fillStyle="#5c3d22";
+    ctx.font="800 56px 'Plus Jakarta Sans',sans-serif";ctx.fillText("specification",W/2,cardY+86);
+    ctx.save();try{ctx.letterSpacing="7px"}catch(e){}
+    ctx.font="700 19px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#a07c52";
+    ctx.fillText("SPECIFICATION",W/2,cardY+122);ctx.restore();
+    if(imgSet.produk){
+      ctx.save();rr(ctx,cardX+44,cardY+152,cardW-88,300,26);ctx.clip();
+      ctx.fillStyle="#ffffff";ctx.fillRect(cardX+44,cardY+152,cardW-88,300);
+      containDraw(imgSet.produk,cardX+44,cardY+152,cardW-88,300);ctx.restore();
+      ctx.strokeStyle="#e4d3b8";ctx.lineWidth=2;rr(ctx,cardX+44,cardY+152,cardW-88,300,26);ctx.stroke();
+    }
+    var items=(opt.rincian||opt.nama||"Detail produk cek keranjang ya")
+      .split(/[,;]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,6);
+    ctx.textAlign="left";ctx.fillStyle="#5c3d22";
+    var ly=cardY+512;
+    items.forEach(function(item){
+      if(ly>cardY+cardH-96)return;
+      ctx.font="600 29px 'Plus Jakarta Sans',sans-serif";
+      var lines=wrapText(item,cardW-150).slice(0,2);
+      ctx.fillStyle="#c49a68";ctx.beginPath();ctx.arc(cardX+62,ly-10,6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#5c3d22";lines.forEach(function(l,i){ctx.fillText(l,cardX+88,ly+i*38)});
+      ly+=lines.length*38+14;
+    });
+    ctx.textAlign="center";ctx.fillStyle="#8a6238";
+    ctx.save();try{ctx.letterSpacing="4px"}catch(e){}
+    ctx.font="700 23px 'Plus Jakarta Sans',sans-serif";ctx.fillText("· cek keranjang ·",W/2,cardY+cardH-40);
+    ctx.restore();ctx.restore();
+  }
+  ctx.fillStyle="rgba(107,74,47,.18)";ctx.fillRect(0,0,W,7);
+  ctx.fillStyle="#c98a4b";ctx.fillRect(0,0,W*p,7);
+}
+function drawFrame(t,opt,imgSet){
+  imgSet=imgSet||imgs;
+  if(opt.motionOnly){drawFrameAtm(t,opt,imgSet);return}
+  var theme=opt.labelTheme||getActiveLabelTheme(opt.labelWarna);
+  var dur=opt.dur,p=t/dur;
+  var scene=Math.min(3,Math.floor(p*4));
+  var sp=(p*4)-scene;
+  var variasi=opt.visual==="variasikan";
+
+  if(imgSet.background){
+    coverDraw(imgSet.background,0,0,W,H,1.06+0.08*sp,(scene%2?-1:1)*18*sp,0);
+  }else{
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#14213d");g.addColorStop(.6,"#2c5f8a");g.addColorStop(1,"#f97316");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  ctx.fillStyle="rgba(10,16,32,.28)";ctx.fillRect(0,0,W,H);
+  var grad=ctx.createLinearGradient(0,H*0.55,0,H);
+  grad.addColorStop(0,"rgba(10,16,32,0)");grad.addColorStop(1,"rgba(10,16,32,.72)");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+
+  var nama=opt.nama||"Produk Affiliate";
+  ctx.textAlign="center";
+  ctx.font="800 42px 'Plus Jakarta Sans',sans-serif";
+  var titleLines=wrapText(nama.toUpperCase(),560).slice(0,2);
+  var titlePop=easeOutBack(clamp(t/0.45,0,1));
+  gambarPillLabel(titleLines,W/2,84,theme,Math.max(0.6,titlePop),42,-0.012);
+
+  var zooms=variasi?[1.18,0.96,1.3,1.05]:[1.0,1.14,0.94,1.22];
+  var pans=variasi?[[0,0],[-46,10],[40,-14],[0,0]]:[[0,0],[34,0],[-34,8],[0,-6]];
+  var zoom=zooms[scene]+(zooms[Math.min(3,scene+1)]-zooms[scene])*sp*0.35;
+  var pw=620*zoom,ph=560*zoom;
+  var px=W/2-pw/2+pans[scene][0]*sp;
+  var py=238+titleLines.length*34+pans[scene][1]*sp;
+  if(scene===2){py+=36;pw*=0.92;ph*=0.92;px=W/2-pw/2+30}
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=34;ctx.shadowOffsetY=14;
+  ctx.fillStyle="#ffffff";rr(ctx,px-10,py-10,pw+20,ph+20,30);ctx.fill();
+  ctx.restore();
+  ctx.save();rr(ctx,px,py,pw,ph,24);ctx.clip();
+  ctx.fillStyle="#fdf6ec";ctx.fillRect(px,py,pw,ph);
+  if(imgSet.produk)containDraw(imgSet.produk,px,py,pw,ph);
+  ctx.restore();
+
+  if(imgSet.tokoh&&scene!==1){
+    var th=430,tw=320;
+    var tx=scene===3?W-tw-26:22;
+    var ty=H-th-210+Math.sin(t*2.2)*7;
+    ctx.save();
+    ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=24;ctx.shadowOffsetY=10;
+    rr(ctx,tx,ty,tw,th,28);ctx.clip();
+    coverDraw(imgSet.tokoh,tx,ty,tw,th,1.02,0,0);
+    ctx.restore();
+    ctx.save();ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=4;
+    rr(ctx,tx,ty,tw,th,28);ctx.stroke();ctx.restore();
+  }
+
+  var labels=["HOOK","MASALAH","ISI","CTA"];
+  var badgeY=158+titleLines.length*30;
+  ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
+  var bw=ctx.measureText(labels[scene]).width+56;
+  gambarPillLabel([labels[scene]],26+bw/2,badgeY,theme,easeOutBack(clamp(sp*3,0,1)),25,-0.05,scene===3?theme.ctaBg:theme.bg);
+  ctx.textAlign="center";
+
+  if(opt.subtitle!=="tanpa"&&scene>=1&&scene<=2){
+    var dLabels=detailLabelsDari(opt);
+    var tampil=scene===1?[dLabels[0]]:[dLabels[1],dLabels[2]];
+    tampil.forEach(function(txt,i){
+      var muncul=clamp((sp-i*0.22)*3.2,0,1);
+      if(muncul<=0)return;
+      var ly=py+ph-36-i*76;
+      ctx.font="800 30px 'Plus Jakarta Sans',sans-serif";
+      var lw=Math.min(430,ctx.measureText(txt).width+64);
+      var lx=W-30-lw/2;
+      gambarPillLabel([txt],lx,ly,theme,easeOutBack(muncul),30,i%2?0.045:-0.045);
+      panahLengkung(lx-lw/2+18,ly-16,W/2+70,py+ph*0.55,theme.accent);
+    });
+  }
+
+  var popupStart=dur-2;
+  if(opt.subtitle!=="tanpa"&&t<popupStart){
+    var chunk=null;
+    for(var i=0;i<opt.chunks.length;i++){
+      if(t>=opt.chunks[i].start&&t<opt.chunks[i].end){chunk=opt.chunks[i];break}
+    }
+    if(!chunk&&opt.chunks.length&&t>=opt.chunks[opt.chunks.length-1].start)chunk=opt.chunks[opt.chunks.length-1];
+    if(chunk){
+      var motion=opt.subtitle==="motion";
+      var age=t-chunk.start;
+      var scale=motion?Math.max(0.55,easeOutBack(clamp(age/0.32,0,1))):1;
+      ctx.font="800 40px 'Plus Jakarta Sans',sans-serif";
+      var lines=wrapText(chunk.text.toUpperCase(),540).slice(0,3);
+      gambarPillLabel(lines,W/2,H-168,theme,scale,40,-0.008);
+    }
+  }
+
+  if(t>=popupStart){
+    var masuk=clamp((t-popupStart)/0.35,0,1),ease=1-Math.pow(1-masuk,3);
+    var cardH=292,cardY=H-cardH-40+(1-ease)*320;
+    ctx.save();
+    ctx.shadowColor="rgba(60,32,8,.4)";ctx.shadowBlur=28;ctx.shadowOffsetY=12;
+    ctx.fillStyle=theme.bg;rr(ctx,36,cardY,W-72,cardH,30);ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle=theme.border;ctx.lineWidth=4.5;
+    rr(ctx,36,cardY,W-72,cardH,30);ctx.stroke();
+    sparkle(66,cardY+34,14,theme.accent);sparkle(W-66,cardY+34,12,theme.accent);
+    gambarPillLabel(["RINCIAN PRODUK"],W/2,cardY+46,theme,easeOutBack(masuk),27,0,theme.ctaBg);
+    ctx.textAlign="left";
+    ctx.fillStyle=theme.text;ctx.font="700 32px 'Plus Jakarta Sans',sans-serif";
+    var rincian=opt.rincian||opt.nama||"Cek keranjang untuk detail produknya.";
+    wrapText(rincian,W-128).slice(0,3).forEach(function(l,i){ctx.fillText(l,64,cardY+122+i*42)});
+    ctx.textAlign="center";
+    var ctaMasuk=clamp((t-(popupStart+0.55))/0.3,0,1);
+    if(ctaMasuk>0){
+      var ctaScale=easeOutBack(ctaMasuk);
+      gambarPillLabel(["MAU SAMAAN? CEK KERANJANG!"],W/2+16,cardY+cardH-42,theme,ctaScale,29,-0.02,theme.ctaBg);
+      ctx.save();ctx.translate(W-108,cardY+cardH-58);ctx.scale(ctaScale,ctaScale);
+      ctx.fillStyle="#ffffff";ctx.strokeStyle="#14213d";ctx.lineWidth=3.5;
+      ctx.beginPath();
+      ctx.moveTo(0,0);ctx.lineTo(34,20);ctx.lineTo(19,24);ctx.lineTo(27,42);
+      ctx.lineTo(17,47);ctx.lineTo(9,29);ctx.lineTo(0,38);ctx.closePath();
+      ctx.fill();ctx.stroke();ctx.restore();
+      sparkle(96,cardY+cardH-64,12,theme.accent);
+    }
+  }
+
+  if(opt.wm!=="tidak"){
+    var alpha=opt.wmOpacity/100;
+    var pos=opt.wmPosisi==="rekomendasi"?"pojok kanan atas":opt.wmPosisi;
+    var wmW=opt.wm==="logo"&&imgSet.wm?150:0;
+    var wmH=opt.wm==="logo"&&imgSet.wm?150*imgSet.wm.height/imgSet.wm.width:44;
+    ctx.font="800 38px 'Plus Jakarta Sans',sans-serif";
+    if(opt.wm==="teks")wmW=ctx.measureText(opt.wmTeks).width+28;
+    var coords={
+      "pojok kanan atas":[W-wmW-26,92],"pojok kiri atas":[26,92],
+      "pojok kanan bawah":[W-wmW-26,H-wmH-26],"pojok kiri bawah":[26,H-wmH-26],
+      "atas":[W/2-wmW/2,92],"bawah":[W/2-wmW/2,H-wmH-26],
+      "tengah":[W/2-wmW/2,H/2-wmH/2],"kiri":[26,H/2-wmH/2],"kanan":[W-wmW-26,H/2-wmH/2]
+    };
+    var c=coords[pos]||coords["pojok kanan atas"];
+    var ox=0,oy=0;
+    if(opt.wmGerak==="melayang")oy=Math.sin(t*2.4)*16;
+    else if(opt.wmGerak==="geser")ox=Math.sin(t*1.6)*44;
+    else if(opt.wmGerak==="keliling"){
+      var corners=[[26,92],[W-wmW-26,92],[W-wmW-26,H-wmH-26],[26,H-wmH-26]];
+      var seg=Math.floor(t/1.4)%4,frac=(t/1.4)%1;
+      var a=corners[seg],b=corners[(seg+1)%4];
+      c=[a[0]+(b[0]-a[0])*frac,a[1]+(b[1]-a[1])*frac];
+    }else if(opt.wmGerak==="fade")alpha*=0.35+0.65*(0.5+0.5*Math.sin(t*2.6));
+    ctx.save();ctx.globalAlpha=clamp(alpha,0,1);
+    if(opt.wm==="logo"&&imgSet.wm){
+      ctx.drawImage(imgSet.wm,c[0]+ox,c[1]+oy,wmW,wmH);
+    }else if(opt.wm==="teks"){
+      ctx.fillStyle="rgba(10,16,32,.55)";rr(ctx,c[0]+ox,c[1]+oy-40,wmW,54,27);ctx.fill();
+      ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.fillText(opt.wmTeks,c[0]+ox+14,c[1]+oy);
+      ctx.textAlign="center";
+    }
+    ctx.restore();
+  }
+
+  ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(0,0,W,7);
+  ctx.fillStyle=theme.accent||"#f97316";ctx.fillRect(0,0,W*p,7);
+}
+
+/* --- SFX WebAudio --- */
+function buatAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  var ac=new AC();
+  var dest=ac.createMediaStreamDestination();
+  var master=ac.createGain();master.gain.value=0.5;master.connect(dest);
+  var monitor=ac.createGain();monitor.gain.value=0.35;master.connect(monitor);monitor.connect(ac.destination);
+  function tone(freq,dur,type,vol,slideTo){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,ac.currentTime);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,ac.currentTime+dur);
+    g.gain.setValueAtTime(vol||0.25,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+    o.connect(g);g.connect(master);o.start();o.stop(ac.currentTime+dur+0.05);
+  }
+  function noise(dur,from,to,vol){
+    var len=Math.floor(ac.sampleRate*dur);
+    var buf=ac.createBuffer(1,len,ac.sampleRate),data=buf.getChannelData(0);
+    for(var i=0;i<len;i++)data[i]=Math.random()*2-1;
+    var src=ac.createBufferSource();src.buffer=buf;
+    var f=ac.createBiquadFilter();f.type="bandpass";f.Q.value=1.1;
+    f.frequency.setValueAtTime(from,ac.currentTime);
+    f.frequency.exponentialRampToValueAtTime(to,ac.currentTime+dur);
+    var g=ac.createGain();
+    g.gain.setValueAtTime(0.001,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(vol||0.3,ac.currentTime+dur*0.4);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+    src.connect(f);f.connect(g);g.connect(master);src.start();
+  }
+  return {
+    ac:ac,stream:dest.stream,
+    swoosh:function(){noise(0.45,400,2600,0.32)},
+    ding:function(){tone(1568,0.5,"sine",0.22);tone(2093,0.4,"sine",0.12)},
+    ting:function(){tone(2637,0.28,"triangle",0.16)},
+    click:function(){tone(1200,0.07,"square",0.08,700)},
+    pop:function(){tone(520,0.16,"sine",0.25,980)},
+    pluck:function(freq){tone(freq,0.55,"triangle",0.07);tone(freq*2,0.3,"sine",0.025)}
+  };
+}
+function pickMime(){
+  var candidates=[
+    "video/mp4;codecs=avc1.640028,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a.40.2",
+    "video/mp4",
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp8,opus",
+    "video/webm"
+  ];
+  if(!window.MediaRecorder)return null;
+  for(var i=0;i<candidates.length;i++){
+    try{if(MediaRecorder.isTypeSupported(candidates[i]))return candidates[i]}catch(e){}
+  }
+  return "";
+}
+
+var MAIN_UI={canvas:"renderCanvas",video:"hasilVideo",kosong:"frameKosong",
+  meta:"hasilMeta",btnDl:"btnDownload",extras:"hasilExtras",narasi:"narasiHasil",
+  prosesBox:"prosesBox",prosesPct:"prosesPct",prosesLabel:"prosesLabel",
+  prosesBar:"prosesBar",prosesBarWrap:"prosesBarWrap",
+  btnGen:"btnGenerate",cancelRow:"cancelRow",cardHasil:"cardHasil",
+  btnGenText:"🚀 Generate Video Sekarang"};
+var ATM_UI={canvas:"atmCanvas",video:"atmHasilVideo",kosong:"atmFrameKosong",
+  meta:"atmHasilMeta",btnDl:"btnAtmDownload",extras:"atmHasilExtras",narasi:"atmNarasiHasil",
+  prosesBox:"atmProsesBox",prosesPct:"atmProsesPct",prosesLabel:"atmProsesLabel",
+  prosesBar:"atmProsesBar",prosesBarWrap:"atmProsesBarWrap",
+  btnGen:"btnAtmGenerate",cancelRow:"atmCancelRow",cardHasil:"cardAtmHasil",
+  btnGenText:"🎬 Generate Video ATM Sekarang"};
+var atmCurrentResult=null;
+
+function setProses(pct,label,ui){
+  ui=ui||MAIN_UI;
+  pct=clamp(Math.round(pct),0,100);
+  $(ui.prosesBox).hidden=false;
+  $(ui.prosesPct).textContent=pct+"%";
+  $(ui.prosesPct).classList.toggle("done",pct>=100);
+  if(label)$(ui.prosesLabel).textContent=label;
+  var bar=$(ui.prosesBar);
+  bar.style.width=pct+"%";bar.classList.toggle("done",pct>=100);
+  var wrap=$(ui.prosesBarWrap);
+  wrap.setAttribute("aria-valuenow",String(pct));
+  wrap.setAttribute("aria-label","Proses generate "+pct+" persen");
+}
+$("btnCancel").addEventListener("click",function(){cancelled=true});
+$("btnAtmCancel").addEventListener("click",function(){cancelled=true});
+
+function startBrowserGenerate(cfg){
+  var ui=cfg.ui,opt=cfg.opt,dur=opt.dur,narasi=cfg.narasi;
+  generating=true;cancelled=false;
+  $(ui.btnGen).disabled=true;$(ui.btnGen).textContent="⏳ Sedang Generate…";
+  $(ui.cancelRow).hidden=false;$(ui.kosong).hidden=true;$(ui.video).hidden=true;
+  canvas=$(ui.canvas);ctx=canvas.getContext("2d");canvas.hidden=false;
+  $(ui.cardHasil).scrollIntoView({behavior:"smooth",block:"start"});
+  setProses(0,"Menyiapkan bahan…",ui);
+
+  var audio=opt.silent?null:buatAudio();
+  if(audio&&audio.ac.state==="suspended")audio.ac.resume();
+  var stream=canvas.captureStream(30);
+  if(audio)audio.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
+  var mime=pickMime(),recorder;
+  try{recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5000000}:undefined)}
+  catch(e){recorder=new MediaRecorder(stream)}
+  var chunksData=[];
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunksData.push(e.data)};
+  var fired={},startAt=performance.now(),rafId=null;
+
+  function labelUntuk(pct,t){
+    if(pct>=100)return "Selesai — video final siap diunduh";
+    if(opt.motionOnly){
+      if(t>=dur-Math.max(2.2,dur*0.28))return "Render kartu specification…";
+      var scAtm=Math.min(3,Math.floor(t/dur*4));
+      return ["Render showcase produk: putar perlahan…","Render close-up detail produk…",
+        "Render gerak showcase + teks estetis…","Render showcase penutup…"][scAtm];
+    }
+    if(t>=dur-2)return "Kartu rincian + badge CTA…";
+    var scene=Math.min(3,Math.floor(t/dur*4));
+    return ["Render scene Hook + label pill…","Render scene Masalah + label detail…",
+      "Render scene Isi + label bertumpuk…","Render scene CTA…"][scene];
+  }
+  function frame(){
+    var t=(performance.now()-startAt)/1000;
+    if(cancelled){
+      cleanup();try{recorder.stop()}catch(e){}
+      setProses(0,"Generate dibatalkan.",ui);
+      toast("Generate dibatalkan. Tekan Generate lagi kapan pun siap.");
+      return;
+    }
+    if(t>=dur){
+      drawFrame(dur-0.001,opt,cfg.imgSet);
+      setProses(100,labelUntuk(100,dur),ui);
+      cleanup();try{recorder.stop()}catch(e){}
+      return;
+    }
+    drawFrame(t,opt,cfg.imgSet);
+    setProses(t/dur*100,labelUntuk(t/dur*100,t),ui);
+    if(audio){
+      var scene=Math.min(3,Math.floor(t/dur*4));
+      if(opt.motionOnly){
+        var beat=Math.floor(t/0.5);
+        if(!fired["beat"+beat]){
+          fired["beat"+beat]=1;
+          var nada=[523.25,587.33,659.25,783.99,659.25,587.33];
+          audio.pluck(nada[beat%nada.length]);
+        }
+        if(t>=dur-Math.max(2.2,dur*0.28)&&!fired.spec){fired.spec=1;audio.ding()}
+      }else if(!fired["scene"+scene]){fired["scene"+scene]=1;audio.swoosh()}
+      if(opt.subtitle==="motion"){
+        for(var i=0;i<opt.chunks.length;i++){
+          if(t>=opt.chunks[i].start&&!fired["chunk"+i]){
+            fired["chunk"+i]=1;
+            if(i%3===0)audio.pop();else if(i%3===1)audio.click();else audio.ting();
+          }
+        }
+        if(t>=dur*0.25&&!fired.detail1){fired.detail1=1;audio.ding()}
+        if(t>=dur*0.5&&!fired.detail2){fired.detail2=1;audio.ting()}
+        if(t>=dur-1.4&&!fired.cta){fired.cta=1;audio.click()}
+      }
+      if(!opt.motionOnly&&t>=dur-2&&!fired.popup){fired.popup=1;audio.ding()}
+    }
+    rafId=requestAnimationFrame(frame);
+  }
+  function cleanup(){
+    if(rafId)cancelAnimationFrame(rafId);
+    generating=false;
+    $(ui.btnGen).disabled=false;$(ui.btnGen).textContent=ui.btnGenText;
+    $(ui.cancelRow).hidden=true;
+  }
+  recorder.onstop=function(){
+    if(audio){try{audio.ac.close()}catch(e){}}
+    if(cancelled){
+      canvas.hidden=true;
+      if(!cfg.getResult())$(ui.kosong).hidden=false;
+      else $(ui.video).hidden=false;
+      return;
+    }
+    var type=recorder.mimeType||mime||"video/webm";
+    var isMp4=type.indexOf("mp4")>=0;
+    var ext=isMp4?"mp4":"webm";
+    var format=isMp4?"MP4":"WebM (browser ini mendukung rekam WebM)";
+    var blob=new Blob(chunksData,{type:type});
+    if(!blob.size){
+      toast("Generate gagal: file video kosong di browser ini. Coba generate lagi atau ganti browser.");
+      canvas.hidden=true;$(ui.kosong).hidden=false;return;
+    }
+    var no=riwayat.reduce(function(m,it){return Math.max(m,it.no)},0)+1;
+    var filename=cfg.filenamePrefix+no+"."+ext;
+    var url=URL.createObjectURL(blob);
+    var result={no:no,url:url,filename:filename,blob:blob,format:format,ext:ext,
+      narasi:narasi,caption:cfg.caption,srt:buatSrt(opt.chunks),dur:dur};
+    cfg.setResult(result);
+    sessionFiles[no]={url:url,filename:filename};
+    var now=new Date();
+    var when=now.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})+
+      " "+now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(":",".");
+    riwayat.push({no:no,filename:filename,when:when,duration:dur,size:fmtSize(blob.size),format:isMp4?"MP4":"WebM"});
+    simpanRiwayat();renderRiwayat();
+
+    canvas.hidden=true;
+    var video=$(ui.video);video.src=url;video.hidden=false;video.play().catch(function(){});
+    $(ui.meta).innerHTML="Video Final <b>No. "+no+"</b> selesai 100% · <b>"+filename+"</b> · "+
+      dur+" detik · "+fmtSize(blob.size)+" · format <b>"+format+"</b>.<br>"+
+      "File otomatis diunduh ke folder Download perangkatmu. Kalau belum masuk, tekan tombol Download di bawah.";
+    var btnDl=$(ui.btnDl);
+    btnDl.disabled=false;
+    btnDl.textContent="⬇ Download Video Final No. "+no+" ("+(isMp4?"MP4":"WebM")+")";
+    $(ui.narasi).value=narasi;
+    $(ui.extras).hidden=false;
+    triggerDownload(url,filename);
+    toast("Selesai 100%! Video Final No. "+no+" ("+filename+") siap dan otomatis terdownload.");
+    $(ui.cardHasil).scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  recorder.start(250);
+  rafId=requestAnimationFrame(frame);
+}
+
+$("btnGenerate").addEventListener("click",function(){
+  if(generating)return;
+  if(!imgs.produk){
+    toast("Gambar produk belum ada. Upload dulu di poin 1, atau klik Muat Contoh Miniatur Bus untuk tes.");
+    $("cardProduk").scrollIntoView({behavior:"smooth",block:"start"});return;
+  }
+  var dur=durasiPilihan();
+  if(dur<=0){toast("Isi durasi ketik sendiri dulu ya (5–30 detik).");return}
+  if(!canvas.captureStream||!window.MediaRecorder){
+    toast("Browser ini tidak mendukung rekam video (MediaRecorder). Coba Chrome/Edge/Safari terbaru ya.");return;
+  }
+  var narasi=buatNarasi();
+  var opt={
+    dur:dur,
+    nama:$("namaProduk").value.trim(),
+    rincian:$("teksRincian").value.trim().replace(/\s+/g," "),
+    visual:radio("visualRef"),
+    subtitle:radio("subtitle")==="tanpa"?"tanpa":"motion",
+    labelWarna:radio("labelWarna")||"krem",
+    labelTheme:getActiveLabelTheme(radio("labelWarna")),
+    wm:radio("wm"),
+    wmTeks:$("wmTeks").value.trim()||"@tokoku",
+    wmPosisi:radio("wmPosisi"),
+    wmGerak:radio("wmGerak"),
+    wmOpacity:parseInt($("wmOpacity").value,10)||50,
+    chunks:chunkNarasi(narasi,dur)
+  };
+  startBrowserGenerate({
+    ui:MAIN_UI,imgSet:imgs,opt:opt,narasi:narasi,
+    caption:buatCaption(narasi),filenamePrefix:"ray-affiliate-video-",
+    getResult:function(){return currentResult},
+    setResult:function(r){currentResult=r}
+  });
+});
+
+$("btnDownload").addEventListener("click",function(){
+  if(!currentResult)return;
+  triggerDownload(currentResult.url,currentResult.filename);
+  toast("Video Final No. "+currentResult.no+" ("+currentResult.filename+") diunduh ke folder Download kamu.");
+});
+$("btnDlNarasi").addEventListener("click",function(){
+  if(!currentResult)return;
+  downloadBlob(new Blob([currentResult.narasi],{type:"text/plain;charset=utf-8"}),
+    "ray-affiliate-video-"+currentResult.no+"-narasi.txt");
+});
+$("btnDlSrt").addEventListener("click",function(){
+  if(!currentResult)return;
+  downloadBlob(new Blob([currentResult.srt],{type:"text/plain;charset=utf-8"}),
+    "ray-affiliate-video-"+currentResult.no+"-subtitle.srt");
+});
+$("btnDlCaption").addEventListener("click",function(){
+  if(!currentResult)return;
+  if(radio("seo")!=="ya"){toast("Deskripsi SEO kamu pilih “Tidak perlu” di poin 13.");return}
+  downloadBlob(new Blob([currentResult.caption],{type:"text/plain;charset=utf-8"}),
+    "ray-affiliate-video-"+currentResult.no+"-caption-seo.txt");
+});
+
+/* ================= ATM Motion Control ================= */
+function durasiAtmBrowser(){return atmRefDuration||10}
+function updateAtmCheck(){
+  var rincianAda=!!atmImgs.rincian||$("atmTeksRincian").value.trim().length>0;
+  var bgUpload=radio("atmBgMode")==="upload";
+  var items=[
+    {ok:!!atmImgs.produk,txt:atmImgs.produk?"Gambar produk siap ("+atmNames.produk+")":"Gambar produk belum ada (ATM poin 1, wajib) — atau muat contoh ATM"},
+    {ok:!!atmImgs.tokoh,txt:atmImgs.tokoh?"Gambar tokoh siap":"Tokoh kosong — opsional (ATM poin 2)"},
+    {ok:!bgUpload||!!atmImgs.background,warn:bgUpload&&!atmImgs.background,
+     txt:bgUpload?(atmImgs.background?"Background upload sendiri siap":"Background upload dipilih tapi gambarnya belum ada (ATM poin 3)")
+       :"Latar kain krem estetis ★ (ATM poin 3)"},
+    {ok:rincianAda,txt:rincianAda?"Rincian produk ada":"Rincian kosong — kartu specification dibuat dari nama produk saja (ATM poin 4)"},
+    {ok:true,txt:atmRefVideos.length?"Durasi mengikuti referensi: "+durasiAtmBrowser()+" detik ("+atmRefVideos[0].name+")":"Durasi default: "+durasiAtmBrowser()+" detik (tanpa video referensi)"}
+  ];
+  var ul=$("checkAtmList");ul.innerHTML="";
+  items.forEach(function(it){
+    var li=document.createElement("li");
+    li.className=it.ok?"ok":(it.warn?"warn":"");
+    var ic=document.createElement("span");ic.className="ic";ic.textContent=it.ok?"✓":(it.warn?"!":"·");
+    var tx=document.createElement("span");tx.textContent=it.txt;
+    li.appendChild(ic);li.appendChild(tx);ul.appendChild(li);
+  });
+}
+$("btnAtmContoh").addEventListener("click",function(){
+  $("atmNamaProduk").value="Miniatur Bus Morphin JB5 QQ Trans";
+  $("atmTeksRincian").value="Miniatur Bus Morphin JB5 QQ Trans, lampu bisa nyala, mulai Rp85.000, ukuran 28×6×10 cm, pre-order maks. 3 hari, tanpa suara/buka-bukaan";
+  setRadio("atmBgMode","samakan");
+  syncAtmSubs();
+  contohImages().then(function(list){
+    atmImgs.produk=list[0];atmNames.produk="contoh-produk-miniatur-bus.png";
+    atmImgs.tokoh=list[1];atmNames.tokoh="contoh-tokoh-ray.png";
+    setPreview("produk",list[0],"gambar produk ATM","gambar contoh bawaan · siap ATM","atm");
+    setPreview("tokoh",list[1],"gambar tokoh ATM","gambar contoh bawaan · siap ATM","atm");
+    updateAtmCheck();
+    toast("Contoh ATM dimuat. Tinggal tekan Generate Video ATM Sekarang.");
+    $("cardAtmGenerate").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+$("btnAtmReset").addEventListener("click",function(){
+  $("atmForm").reset();
+  ["produk","tokoh","background","rincian","wm"].forEach(function(k){atmImgs[k]=null;atmNames[k]=""});
+  atmRefVideos.length=0;atmRefDuration=0;renderAtmVidList();bacaDurasiAtmRef();
+  [["prevAtmProduk","upAtmProduk"],["prevAtmTokoh","upAtmTokoh"],["prevAtmBg","upAtmBg"],
+   ["prevAtmRincian","upAtmRincian"]].forEach(function(pair){
+    $(pair[0]).classList.remove("show");$(pair[0]).innerHTML="";
+    $(pair[1]).style.display="";
+  });
+  syncAtmSubs();updateAtmCheck();
+  toast("Form ATM dikosongkan.");
+});
+$("btnAtmGenerate").addEventListener("click",function(){
+  if(generating)return;
+  if(!atmImgs.produk){
+    toast("Gambar produk ATM belum ada. Upload dulu di ATM poin 1, atau klik Muat Contoh ATM untuk tes.");
+    $("cardAtmProduk").scrollIntoView({behavior:"smooth",block:"start"});return;
+  }
+  if(!canvas.captureStream||!window.MediaRecorder){
+    toast("Browser ini tidak mendukung rekam video (MediaRecorder). Coba Chrome/Edge/Safari terbaru ya.");return;
+  }
+  var caption=buatCaption("",$("atmNamaProduk").value,$("atmTeksRincian").value);
+  var opt={
+    dur:durasiAtmBrowser(),
+    nama:$("atmNamaProduk").value.trim(),
+    rincian:$("atmTeksRincian").value.trim().replace(/\s+/g," "),
+    visual:"persis",subtitle:"tanpa",motionOnly:true,labelWarna:"krem",silent:false,
+    wm:"tidak",wmTeks:"",wmPosisi:"pojok kanan atas",wmGerak:"diam",wmOpacity:50,chunks:[]
+  };
+  var imgSet=Object.assign({},atmImgs,{background:radio("atmBgMode")==="upload"?atmImgs.background:null});
+  startBrowserGenerate({
+    ui:ATM_UI,imgSet:imgSet,opt:opt,narasi:caption,caption:caption,
+    filenamePrefix:"ray-affiliate-atm-motion-video-",
+    getResult:function(){return atmCurrentResult},
+    setResult:function(r){atmCurrentResult=r}
+  });
+});
+$("btnAtmDownload").addEventListener("click",function(){
+  if(!atmCurrentResult)return;
+  triggerDownload(atmCurrentResult.url,atmCurrentResult.filename);
+  toast("Video ATM Final No. "+atmCurrentResult.no+" ("+atmCurrentResult.filename+") diunduh ke folder Download kamu.");
+});
+$("btnAtmDlCaption").addEventListener("click",function(){
+  if(!atmCurrentResult)return;
+  downloadBlob(new Blob([atmCurrentResult.caption],{type:"text/plain;charset=utf-8"}),
+    "ray-affiliate-atm-motion-video-"+atmCurrentResult.no+"-caption-seo.txt");
+});
+
+/* ================= teks ringkasan & contoh download ================= */
+function buildOrder(){
+  var lines=["RAY AFFILIATE — Ringkasan Form 1–16",""];
+  lines.push("1. produk: "+(names.produk?"[gambar: "+names.produk+"]":"[upload gambar]")+
+    ($("namaProduk").value.trim()?" — "+$("namaProduk").value.trim():""));
+  lines.push("2. tokoh: "+(names.tokoh?"[gambar: "+names.tokoh+"]":"[upload gambar]"));
+  lines.push("3. background: "+(names.background?"[gambar: "+names.background+"]":"[upload gambar]"));
+  var rincian=[];
+  if(names.rincian)rincian.push("[screenshot: "+names.rincian+"]");
+  if($("teksRincian").value.trim())rincian.push($("teksRincian").value.trim().replace(/\s+/g," "));
+  lines.push("4. rincian: "+(rincian.length?rincian.join(" — "):"[screenshot / teks]"));
+  lines.push("5. video referensi: "+(radio("ref")==="ada"&&refVideos.length?
+    refVideos.map(function(f){return f.name}).join(", "):"tidak ada"));
+  lines.push("6. narasi: "+(radio("narasiRef")==="persis"?"samakan persis referensi":"variasikan"));
+  lines.push("7. visual: "+(radio("visualRef")==="persis"?"samakan persis referensi":"variasikan"));
+  lines.push("8. suara: "+(radio("suara")==="tokoh"?"tokoh bicara":"narator"));
+  var wm=radio("wm");
+  lines.push("9. WM: "+(wm==="tidak"?"tidak ada":
+    (wm==="teks"?"teks \""+($("wmTeks").value.trim()||"@tokoku")+"\"":"logo "+(names.wm||""))+
+    ", opacity "+$("wmOpacity").value+"%, "+radio("wmPosisi")+", "+radio("wmGerak")));
+  lines.push("10. narasi: "+(radio("narasi")==="sendiri"?
+    "ketik sendiri: \""+$("teksNarasi").value.trim()+"\"":"buatkan Hook → Masalah → Isi → CTA"));
+  lines.push("11. subtitle: "+({motion:"motion graphic animasi + SFX",referensi:"seperti referensi",tanpa:"tanpa subtitle"})[radio("subtitle")]+
+    (radio("subtitle")!=="tanpa"?", warna label "+namaWarnaLabel(radio("labelWarna")):""));
+  lines.push("12. durasi: "+durasiPilihan()+" detik (9:16)");
+  lines.push("13. deskripsi SEO: "+(radio("seo")==="ya"?"caption + tepat 5 hashtag":"tidak perlu"));
+  lines.push("14. lanjut/revisi: "+($("teksRevisi").value.trim()||"ketik sendiri setelah hasil jadi"));
+  lines.push("15. GENERATE VIDEO: tekan Generate Video Sekarang, tunggu proses 0% → 100%");
+  lines.push("16. HASIL FINAL: tampil di frame 9:16 siap download (video + narasi + subtitle .srt + caption SEO)");
+  return lines.join("\n");
+}
+$("btnBuatTeks").addEventListener("click",function(){
+  $("orderText").value=buildOrder();
+  toast("Ringkasan teks 1–16 jadi dari isian form kamu.");
+});
+$("btnCopyTeks").addEventListener("click",function(){
+  if(!$("orderText").value.trim())$("orderText").value=buildOrder();
+  var txt=$("orderText").value;
+  function done(){toast("Teks ringkasan tercopy.")}
+  function fallback(){
+    var ta=$("orderText");ta.focus();ta.select();
+    try{if(document.execCommand("copy")){done();return}}catch(e){}
+    toast("Copy otomatis tidak bisa — teks sudah terpilih, tekan Ctrl+C / tahan lalu Salin.");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,fallback);
+  }else fallback();
+});
+var FORM_KOSONG=[
+"RAY AFFILIATE — generate video affiliate sendiri",
+"",
+"1. produk: [upload gambar]",
+"2. tokoh: [upload gambar]",
+"3. background: [upload gambar]",
+"4. rincian: [screenshot gambar rincian / teks]",
+"5. video referensi: tidak ada ★ / [upload 1–5 video]",
+"6. narasi: variasikan ★ / samakan persis referensi",
+"7. visual: samakan persis referensi ★ / variasikan",
+"8. suara: narator ★ / tokoh bicara",
+"9. WM: tidak ada ★ / teks \"@tokoku\" opacity 50% pojok kanan atas diam / upload logo",
+"10. narasi: buatkan Hook → Masalah → Isi → CTA ★ / ketik sendiri",
+"11. subtitle: motion graphic animasi + SFX ★ / seperti referensi / tanpa subtitle; warna label krem-cokelat ★ / ikuti warna produk / pink-krem / navy-oranye / pilih atau ketik kode #hex (cth: #fff)",
+"12. durasi: 10 detik ★ / 8 / 15 / 30 / ketik sendiri",
+"13. deskripsi SEO: caption + tepat 5 hashtag ★ / tidak perlu",
+"14. lanjut/revisi: ketik sendiri setelah hasil jadi",
+"15. GENERATE VIDEO: tekan Generate Video Sekarang, tunggu 0% → 100%",
+"16. HASIL FINAL: video 9:16 tampil di frame dan siap download + narasi (.txt) + subtitle (.srt) + caption SEO",
+"",
+"★ = default. Dibuat oleh: Aldiandre — youtube.com/@aldiandretools"
+].join("\n");
+var CONTOH_TERISI=[
+"RAY AFFILIATE — contoh terisi Miniatur Bus JB5",
+"",
+"1. produk: [gambar contoh] — Miniatur Bus Morphin JB5 QQ Trans",
+"2. tokoh: [gambar contoh]",
+"3. background: [gambar contoh]",
+"4. rincian: Miniatur Bus Morphin JB5 QQ Trans, lampu bisa nyala, mulai Rp85.000, ukuran 28×6×10 cm, pre-order maks. 3 hari, tanpa suara/buka-bukaan",
+"5. video referensi: tidak ada",
+"6. narasi: variasikan",
+"7. visual: samakan persis referensi",
+"8. suara: narator",
+"9. WM: tidak ada",
+"10. narasi: buatkan Hook → Masalah → Isi → CTA",
+"11. subtitle: motion graphic animasi + SFX, warna label ikuti warna produk",
+"12. durasi: 10 detik (9:16)",
+"13. deskripsi SEO: caption + tepat 5 hashtag",
+"14. lanjut/revisi: ketik sendiri setelah hasil jadi",
+"15. GENERATE VIDEO: tekan Generate Video Sekarang, tunggu 0% → 100%",
+"16. HASIL FINAL: video 9:16 tampil di frame dan siap download"
+].join("\n");
+var CAPTION_SEO=buatCaption("","Miniatur Bus Morphin JB5 QQ Trans","lampu bisa nyala, mulai Rp85.000, ukuran 28×6×10 cm");
+var DOWNLOADS={
+  formKosong:{file:"ray-affiliate-contoh-form-1-16.txt",isi:function(){return FORM_KOSONG},pesan:"Contoh form kosong 1–16 terdownload."},
+  contohTerisi:{file:"ray-affiliate-contoh-terisi-miniatur-bus.txt",isi:function(){return CONTOH_TERISI},pesan:"Contoh form terisi Miniatur Bus terdownload."},
+  teksOrder:{file:"ray-affiliate-ringkasan-form.txt",
+    isi:function(){if(!$("orderText").value.trim())$("orderText").value=buildOrder();return $("orderText").value},
+    pesan:"Ringkasan form terdownload."},
+  captionSeo:{file:"ray-affiliate-contoh-caption-seo.txt",isi:function(){return CAPTION_SEO},pesan:"Contoh caption SEO terdownload — tepat 5 hashtag."}
+};
+document.querySelectorAll("[data-dl]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var d=DOWNLOADS[btn.getAttribute("data-dl")];
+    if(!d)return;
+    downloadBlob(new Blob([d.isi()],{type:"text/plain;charset=utf-8"}),d.file);
+    toast(d.pesan);
+  });
+});
+
+initAuth();
+syncSubs();syncAtmSubs();updateLabelPreview();updateCheck();updateAtmCheck();renderRiwayat();
+})();
+</script>
+
+</body>
+</html>
